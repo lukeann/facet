@@ -38,6 +38,7 @@ const speakOrToast = (text) => speak(text); // speak() reports a missing voice i
 // ---- shell ---------------------------------------------------------------------------------
 const NAV = [
   { id: 'articles', label: '文章', icon: 'file' },
+  { id: 'discover', label: '发现', icon: 'search' },
   { id: 'vocab', label: '生词本', icon: 'book', badge: () => (stats.total ? { text: stats.total } : null) },
   { id: 'review', label: '复习', icon: 'cards', badge: () => (stats.due ? { text: stats.due, hot: true } : null) },
   { id: 'settings', label: '设置', icon: 'sliders' },
@@ -69,6 +70,7 @@ async function go(next, param = null) {
   contentEl.scrollTop = 0;
   const render = {
     articles: () => Articles.libraryView(),
+    discover: () => Discover.view(),
     reader: () => Articles.readerView(viewParam, (fn) => { teardown = fn; }),
     vocab: vocabView, review: reviewView, settings: settingsView,
   }[view];

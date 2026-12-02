@@ -1,0 +1,400 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-02T09:22:39.855Z",
+ "counts": {
+  "news": 6,
+  "wiki": 6,
+  "book": 1
+ },
+ "items": [
+  {
+   "id": "voa-69ba14680e",
+   "type": "article",
+   "kind": "news",
+   "topics": [
+    "世界新闻"
+   ],
+   "title": "Australian Navy Rescues Rower Crossing Pacific from California",
+   "author": "",
+   "source": "VOA Learning English · As It Is",
+   "url": "https://learningenglish.voanews.com/a/australian-navy-rescues-rower-crossing-pacific-from-california/8002695.html",
+   "license": {
+    "name": "公共领域（VOA）",
+    "url": "https://www.voanews.com/p/5338.html"
+   },
+   "date": "2025-03-11T21:55:00.000Z",
+   "addedAt": "2026-12-02T09:15:20.701Z",
+   "fetchedAt": "2026-12-02T09:15:20.701Z",
+   "archive": true,
+   "words": 399,
+   "level": {
+    "grade": 8.9,
+    "label": "中级"
+   },
+   "summary": "A Lithuanian rower attempting to cross the Pacific Ocean has been rescued by an Australian warship after hitting stormy waters off the coast of Queensland state.",
+   "file": "items/voa-69ba14680e.json"
+  },
+  {
+   "id": "gv-56cb209bbf",
+   "type": "article",
+   "kind": "news",
+   "topics": [
+    "世界新闻",
+    "科学"
+   ],
+   "title": "Indonesia’s Mama Aleta: Don’t wait for permission to protect Mother Nature",
+   "author": "Dialogue Earth",
+   "source": "Global Voices",
+   "url": "https://globalvoices.org/2026/11/28/indonesias-mama-aleta-dont-wait-for-permission-to-protect-mother-nature/",
+   "license": {
+    "name": "CC BY",
+    "url": "https://globalvoices.org/about/global-voices-attribution-policy/"
+   },
+   "date": "2026-11-28T08:32:56.000Z",
+   "addedAt": "2026-12-02T09:15:20.701Z",
+   "fetchedAt": "2026-12-02T09:15:20.701Z",
+   "words": 917,
+   "level": {
+    "grade": 8,
+    "label": "中级"
+   },
+   "summary": "Why Aleta Baun: In Indonesia, she is called many things. They call her “Mama Aleta,” and she is one of the country’s most prominent Indigenous leaders and grassroots activists. She is called the…",
+   "file": "items/gv-56cb209bbf.json"
+  },
+  {
+   "id": "voa-f95fce1be0",
+   "type": "article",
+   "kind": "news",
+   "topics": [
+    "科技",
+    "科学"
+   ],
+   "title": "A Short History of Spacecraft Landings on the Moon",
+   "author": "",
+   "source": "VOA Learning English · Science & Technology",
+   "url": "https://learningenglish.voanews.com/a/a-short-history-of-spacecraft-landings-on-the-moon/8001341.html",
+   "license": {
+    "name": "公共领域（VOA）",
+    "url": "https://www.voanews.com/p/5338.html"
+   },
+   "date": "2025-03-09T22:00:00.000Z",
+   "addedAt": "2026-12-02T09:15:20.701Z",
+   "fetchedAt": "2026-12-02T09:15:20.701Z",
+   "archive": true,
+   "words": 531,
+   "level": {
+    "grade": 7.5,
+    "label": "入门"
+   },
+   "summary": "Many years have passed since the first spacecraft landed on the moon in 1966. From then until now, there have been many additional attempts with some succeeding and others failing. Here is a short…",
+   "file": "items/voa-f95fce1be0.json"
+  },
+  {
+   "id": "voa-b51aec9338",
+   "type": "article",
+   "kind": "news",
+   "topics": [
+    "科技",
+    "科学"
+   ],
+   "title": "New Discovery Could Explain What Gives Mars its Red Color",
+   "author": "",
+   "source": "VOA Learning English · Science & Technology",
+   "url": "https://learningenglish.voanews.com/a/new-discovery-could-explain-what-gives-mars-its-red-color/7990107.html",
+   "license": {
+    "name": "公共领域（VOA）",
+    "url": "https://www.voanews.com/p/5338.html"
+   },
+   "date": "2025-03-02T21:55:00.000Z",
+   "addedAt": "2026-12-02T09:15:20.701Z",
+   "fetchedAt": "2026-12-02T09:15:20.701Z",
+   "archive": true,
+   "words": 480,
+   "level": {
+    "grade": 11.2,
+    "label": "中级"
+   },
+   "summary": "Scientists say they might have identified the mineral on Mars that is responsible for making the planet appear red.",
+   "file": "items/voa-b51aec9338.json"
+  },
+  {
+   "id": "nasa-175ece8ca3",
+   "type": "article",
+   "kind": "news",
+   "topics": [
+    "科学"
+   ],
+   "title": "Shades of Autumn and Winter in Japan",
+   "author": "",
+   "source": "NASA",
+   "url": "https://science.nasa.gov/earth/earth-observatory/shades-of-autumn-and-winter-in-japan/",
+   "license": {
+    "name": "公共领域（NASA）",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+   },
+   "date": "2026-12-02T05:01:00.000Z",
+   "addedAt": "2026-12-02T09:15:20.701Z",
+   "fetchedAt": "2026-12-02T09:15:20.701Z",
+   "words": 510,
+   "level": {
+    "grade": 9.3,
+    "label": "中级"
+   },
+   "summary": "The reds and yellows of autumn met a touch of winter white in the Japanese Alps in late November 2026. A wintry blast brought a round of early-season snowfall to mountainous regions, while…",
+   "file": "items/nasa-175ece8ca3.json"
+  },
+  {
+   "id": "nasa-ab6a375bb9",
+   "type": "article",
+   "kind": "news",
+   "topics": [
+    "科学"
+   ],
+   "title": "Alpenglow Bathes Himalayas in Gold",
+   "author": "",
+   "source": "NASA",
+   "url": "https://science.nasa.gov/earth/earth-observatory/alpenglow-bathes-himalayas-in-gold/",
+   "license": {
+    "name": "公共领域（NASA）",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+   },
+   "date": "2026-11-30T05:01:00.000Z",
+   "addedAt": "2026-12-02T09:15:20.701Z",
+   "fetchedAt": "2026-12-02T09:15:20.701Z",
+   "words": 655,
+   "level": {
+    "grade": 9.9,
+    "label": "中级"
+   },
+   "summary": "When an astronaut aboard the International Space Station snapped this photograph of the Nepal-China border region, the station was rapidly approaching Earth’s terminator—the boundary between day and…",
+   "file": "items/nasa-ab6a375bb9.json"
+  },
+  {
+   "id": "wiki-jean-paul-sartre",
+   "type": "article",
+   "kind": "wiki",
+   "topics": [
+    "哲学"
+   ],
+   "title": "Jean-Paul Sartre",
+   "author": "Wikipedia contributors",
+   "source": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org/wiki/Jean-Paul_Sartre",
+   "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "date": "",
+   "addedAt": "2026-12-02T09:18:15.222Z",
+   "fetchedAt": "2026-12-02T09:18:15.222Z",
+   "archive": true,
+   "words": 431,
+   "level": {
+    "grade": 7.8,
+    "label": "中级"
+   },
+   "summary": "Jean-Paul Charles Aymard Sartre (21 June 1905 – 15 April 1980) was a French existentialist philosopher, novelist, playwright, screenwriter, and critic. He won the Nobel Prize in Literature for 1964,…",
+   "file": "items/wiki-jean-paul-sartre.json"
+  },
+  {
+   "id": "wiki-humanism",
+   "type": "article",
+   "kind": "wiki",
+   "topics": [
+    "哲学"
+   ],
+   "title": "Humanism",
+   "author": "Wikipedia contributors",
+   "source": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org/wiki/Humanism",
+   "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "date": "",
+   "addedAt": "2026-12-02T09:18:15.222Z",
+   "fetchedAt": "2026-12-02T09:18:15.222Z",
+   "archive": true,
+   "words": 355,
+   "level": {
+    "grade": 8.4,
+    "label": "中级"
+   },
+   "summary": "Humanism is a philosophy or a way of thinking about the world. Humanism is a set of ethics or ideas about how people should live and act. People who hold this set of ethics are called humanists.…",
+   "file": "items/wiki-humanism.json"
+  },
+  {
+   "id": "wiki-galileo-galilei",
+   "type": "article",
+   "kind": "wiki",
+   "topics": [
+    "科学"
+   ],
+   "title": "Galileo Galilei",
+   "author": "Wikipedia contributors",
+   "source": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org/wiki/Galileo_Galilei",
+   "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "date": "",
+   "addedAt": "2026-12-02T09:18:15.222Z",
+   "fetchedAt": "2026-12-02T09:18:15.222Z",
+   "archive": true,
+   "words": 940,
+   "level": {
+    "grade": 8.4,
+    "label": "中级"
+   },
+   "summary": "Galileo Galilei (15 February 1564 – 8 January 1642) was an Italian polymath. Galileo was originally going to be a doctor but became a tutor instead. He was a professor of mathematics and natural…",
+   "file": "items/wiki-galileo-galilei.json"
+  },
+  {
+   "id": "wiki-marie-curie",
+   "type": "article",
+   "kind": "wiki",
+   "topics": [
+    "科学"
+   ],
+   "title": "Marie Curie",
+   "author": "Wikipedia contributors",
+   "source": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org/wiki/Marie_Curie",
+   "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "date": "",
+   "addedAt": "2026-12-02T09:18:15.222Z",
+   "fetchedAt": "2026-12-02T09:18:15.222Z",
+   "archive": true,
+   "words": 882,
+   "level": {
+    "grade": 7.5,
+    "label": "入门"
+   },
+   "summary": "Marie Salomée Skłodowska, Madame Pierre Curie (born Maria Salomea Skłodowska; 7 November 1867 – 4 July 1934) was a Polish-born French physicist and chemist. She did research on radioactivity. She was…",
+   "file": "items/wiki-marie-curie.json"
+  },
+  {
+   "id": "wiki-internet",
+   "type": "article",
+   "kind": "wiki",
+   "topics": [
+    "科技"
+   ],
+   "title": "Internet",
+   "author": "Wikipedia contributors",
+   "source": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org/wiki/Internet",
+   "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "date": "",
+   "addedAt": "2026-12-02T09:18:15.222Z",
+   "fetchedAt": "2026-12-02T09:18:15.222Z",
+   "archive": true,
+   "words": 855,
+   "level": {
+    "grade": 8,
+    "label": "中级"
+   },
+   "summary": "The Internet is the world’s largest global communication network for computers and other devices.",
+   "file": "items/wiki-internet.json"
+  },
+  {
+   "id": "wiki-machine-learning",
+   "type": "article",
+   "kind": "wiki",
+   "topics": [
+    "科技"
+   ],
+   "title": "Machine learning",
+   "author": "Wikipedia contributors",
+   "source": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org/wiki/Machine_learning",
+   "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "date": "",
+   "addedAt": "2026-12-02T09:18:15.222Z",
+   "fetchedAt": "2026-12-02T09:18:15.222Z",
+   "archive": true,
+   "words": 375,
+   "level": {
+    "grade": 8.2,
+    "label": "中级"
+   },
+   "summary": "Machine learning gives computers the ability to learn without being explicitly programmed (Arthur Samuel, 1959). It is a subfield of computer science.",
+   "file": "items/wiki-machine-learning.json"
+  },
+  {
+   "id": "pg-11",
+   "type": "book",
+   "kind": "book",
+   "topics": [
+    "小说"
+   ],
+   "title": "Alice's Adventures in Wonderland",
+   "author": "Lewis Carroll",
+   "source": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/11",
+   "license": {
+    "name": "公共领域",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   "date": "",
+   "addedAt": "2026-12-02T09:15:20.701Z",
+   "fetchedAt": "2026-12-02T09:15:20.701Z",
+   "genre": "小说",
+   "archive": true,
+   "parts": [
+    {
+     "n": 1,
+     "words": 3135
+    },
+    {
+     "n": 2,
+     "words": 3048
+    },
+    {
+     "n": 3,
+     "words": 3011
+    },
+    {
+     "n": 4,
+     "words": 3065
+    },
+    {
+     "n": 5,
+     "words": 3006
+    },
+    {
+     "n": 6,
+     "words": 3010
+    },
+    {
+     "n": 7,
+     "words": 3022
+    },
+    {
+     "n": 8,
+     "words": 3016
+    },
+    {
+     "n": 9,
+     "words": 2243
+    }
+   ],
+   "words": 26556,
+   "level": {
+    "grade": 9,
+    "label": "中级"
+   },
+   "summary": ""
+  }
+ ]
+}

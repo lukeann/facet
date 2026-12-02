@@ -29,9 +29,9 @@ const Articles = (() => {
         h('div.ring', icon('book', 26)),
         h('h2', '文章库是空的'),
         h('p', gloss.platform === 'web'
-          ? '把想读的英文文章放进来：粘贴文本，或导入 TXT 文件。在电脑上添加的文章，导出数据后到「设置」里导入即可。'
-          : '把想读的英文文章放进来：粘贴文本、输入网址（也支持微信公众号文章链接），或导入 TXT 文件。翻译浮窗里也能一键把截图存为文章。'),
-        addBtn));
+          ? '去「发现」挑几篇每天更新的新闻、百科和经典，或自己粘贴文本、导入 TXT 文件。'
+          : '去「发现」挑几篇每天更新的新闻、百科和经典，或自己粘贴文本、输入网址（也支持微信公众号文章链接）、导入 TXT 文件。翻译浮窗里也能一键把截图存为文章。'),
+        h('div.head-actions', { style: { justifyContent: 'center' } }, h('button.btn.primary', { onclick: () => go('discover') }, icon('search', 16), '去发现'), addBtn)));
       return root;
     }
 
@@ -65,7 +65,7 @@ const Articles = (() => {
         armDelete(del, async () => { await gloss.article.remove(a.id); });
         return h('article.row.art-row', { onclick: () => go('reader', a.id) },
           h('div.row-top', h('span.art-title', a.title), h('span.acts', del), h('span.when', timeAgo(a.createdAt))),
-          h('div.art-meta', [a.source, `${a.wordCount.toLocaleString()} 词`].filter(Boolean).join(' · '), fitChip(a)));
+          h('div.art-meta', [a.author, a.source, `${a.wordCount.toLocaleString()} 词`].filter(Boolean).join(' · '), fitChip(a)));
       }));
     }
     paint();
@@ -281,14 +281,38 @@ const Articles = (() => {
     });
 
     const source = article.url
-      ? h('a.src', { onclick: () => gloss.app.openExternal(article.url) }, article.source || article.url)
+      ? h('a.src', { onclick: () => gloss.app.openExternal(article.url.replace(/#.*$/, '')) }, article.source || article.url)
       : h('span', article.source || '');
+
+    // Library content carries its author and licence: CC licences require showing both, and a link back to the original.
+    const lic = article.license;
+    const credit = (article.author || lic) ? h('div.credit',
+      article.author ? `作者：${article.author}` : null,
+      article.author && lic ? ' · ' : null,
+      lic ? ['许可：', lic.url ? h('a.src', { onclick: () => gloss.app.openExternal(lic.url) }, lic.name) : lic.name] : null,
+      lic && /^CC /.test(lic.name) ? ' · 排版已整理' : null) : null;
+
+    // A book is read part by part: at the end of a part, offer the next one.
+    const series = article.series;
+    const nextBar = series ? h('div.next-part', h('span', `《${series.title}》 第 ${series.part} / ${series.parts} 部分`)) : null;
+    if (series) {
+      if (series.part >= series.parts) nextBar.append(h('span', '全书读完了 🎉'));
+      else {
+        const next = h('button.btn.primary', { onclick: async () => {
+          next.disabled = true; replace(next, '下载中…');
+          const r = await gloss.content.nextPart(series.id, series.part);
+          if (r.ok && r.data) go('reader', r.data.id);
+          else { next.disabled = false; replace(next, `继续读第 ${series.part + 1} 部分`); toast(r.ok ? '没有下一部分了' : r.error); }
+        } }, `继续读第 ${series.part + 1} 部分`);
+        nextBar.append(next);
+      }
+    }
 
     const root = h('div.view.reader',
       h('div.reader-bar', h('button.btn.ghost.sm', { onclick: () => go('articles') }, icon('back', 15), '文章库'), h('span.spacer'), stats),
       h('h1.art-h', article.title),
-      h('div.art-meta', source),
-      body, finish, panel);
+      h('div.art-meta', source, credit),
+      body, nextBar, finish, panel);
     applyMarks();
     return root;
   }

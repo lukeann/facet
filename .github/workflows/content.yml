@@ -1,0 +1,52 @@
+# Publishes the Facet web app together with the daily-updated "发现" library (content/) to GitHub Pages.
+# Runs every day, on every push, and on demand ("Run workflow" in the Actions tab).
+#
+# The content builder (tools/build-content.cjs) downloads only from sources whose licence allows redistribution
+# (see content/NOTICE.md after a run). It uses the PREVIOUS deployment as its memory, so nothing is downloaded
+# twice, and it refuses to publish a library that came out partial or empty: the job fails and the live site
+# keeps the last good version.
+name: Daily content and Pages
+
+on:
+  schedule:
+    - cron: '17 4 * * *'   # 04:17 UTC every day
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Assemble the site (the app, as committed)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tools' --exclude='_site' --exclude='README.md' ./ _site/
+
+      - name: Build the content library
+        run: node tools/build-content.cjs --site "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}" --out _site/content
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
