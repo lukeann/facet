@@ -57,9 +57,29 @@ function hotkeyKeys(accel) {
 }
 
 async function refreshMeta() {
-  [settings, stats] = await Promise.all([gloss.settings.get(), gloss.vocab.stats()]);
+  settings = await gloss.settings.get();
+  stats = await gloss.vocab.stats(settings.goal); // the badges count the active goal's words
   setHotkeyHint();
   renderNav();
+}
+
+// The learning goal switch, at the top of every page except the reader. The goal is a lens on one body of data:
+// it decides which saved words the word book and review show, and whether the reader marks academic words.
+function goalBar() {
+  const current = GlossGoals.normalize(settings.goal);
+  const goal = GlossGoals.GOALS.find((g) => g.id === current);
+  return h('div.goalbar', h('div.goalbar-in',
+    h('span.goal-label', '学习目标'),
+    h('div.tabs', GlossGoals.GOALS.map((g) => h('button', { className: g.id === current ? 'on' : '', onclick: () => setGoal(g.id) }, g.name))),
+    h('span.goal-hint', goal.hint)));
+}
+
+async function setGoal(id) {
+  if (id === GlossGoals.normalize(settings.goal)) return;
+  const r = await gloss.settings.set({ goal: id });
+  if (!r.ok) { toast(r.error); return; }
+  settings = r.data;
+  go(view, viewParam);
 }
 
 async function go(next, param = null) {
@@ -74,7 +94,8 @@ async function go(next, param = null) {
     reader: () => Articles.readerView(viewParam, (fn) => { teardown = fn; }),
     vocab: vocabView, review: reviewView, settings: settingsView,
   }[view];
-  replace(contentEl, await render());
+  const page = await render();
+  replace(contentEl, view === 'reader' ? null : goalBar(), page);
 }
 
 gloss.vocab.onChanged(() => {
@@ -85,52 +106,92 @@ gloss.article.onChanged(() => { if (view === 'articles') go('articles'); });
 gloss.app.onNavigate((v) => go(v));
 
 // ---- vocabulary -----------------------------------------------------------------------------
+// With the IELTS goal the word book has three tabs: the words saved for IELTS, all words, and the IELTS word lists.
+// With the general goal it is just the list of all words.
+const VOCAB_TABS = [['ielts', '雅思生词'], ['all', '全部生词'], ['list', '雅思词表']];
+const vocabTab = {
+  get() { try { return localStorage.getItem('facet.vocab.tab'); } catch { return null; } },
+  set(v) { try { localStorage.setItem('facet.vocab.tab', v); } catch { /* ignore */ } },
+};
+
 async function vocabView() {
   const [words, articleList] = await Promise.all([gloss.vocab.list(), gloss.article.list()]);
   const titles = new Map(articleList.map((a) => [a.id, a.title]));
+  const ielts = settings.goal === 'ielts';
   const root = h('div.view');
-  const sub = `共 ${stats.total} 个${stats.due ? ` · ${stats.due} 个待复习` : ''}${stats.mastered ? ` · ${stats.mastered} 个已掌握` : ''}`;
+  const ieltsWords = words.filter((w) => GlossGoals.inGoal(w, 'ielts'));
+  const counts = { ielts: ieltsWords.length, all: words.length };
+  let tab = 'all';
+  if (ielts) tab = VOCAB_TABS.some(([id]) => id === vocabTab.get()) ? vocabTab.get() : 'ielts';
 
-  if (!words.length) {
-    root.append(h('div.empty',
-      h('div.ring', icon('scan', 26)),
-      h('h2', '还没有生词'),
-      IS_WEB
-        ? h('p', '在文章里点击单词，就能连同上下文一起保存到这里。电脑上保存的词，导出数据后在「设置」里导入即可。')
-        : h('p', `按 ${settings.hotkey} 截取屏幕上的文字。在翻译浮窗里点击单词，就能连同上下文一起保存到这里。`),
-      IS_WEB
-        ? h('button.btn.primary', { onclick: () => go('articles') }, icon('file', 16), '去读文章')
-        : h('button.btn.primary', { onclick: () => gloss.capture.start() }, icon('scan', 16), '开始截图翻译')));
-    return root;
+  const emptyAll = () => h('div.empty',
+    h('div.ring', icon('scan', 26)),
+    h('h2', '还没有生词'),
+    IS_WEB
+      ? h('p', '在文章里点击单词，就能连同上下文一起保存到这里。电脑上保存的词，导出数据后在「设置」里导入即可。')
+      : h('p', `按 ${settings.hotkey} 截取屏幕上的文字。在翻译浮窗里点击单词，就能连同上下文一起保存到这里。`),
+    IS_WEB
+      ? h('button.btn.primary', { onclick: () => go('articles') }, icon('file', 16), '去读文章')
+      : h('button.btn.primary', { onclick: () => gloss.capture.start() }, icon('scan', 16), '开始截图翻译'));
+  const emptyIelts = () => h('div.empty',
+    h('div.ring', icon('book', 26)),
+    h('h2', '还没有雅思生词'),
+    h('p', '在雅思目标下读文章、点词保存，词就会出现在这里。在其他目标下保存的词，在「全部生词」里。'),
+    h('button.btn.primary', { onclick: () => go('articles') }, icon('file', 16), '去读文章'));
+
+  if (!ielts && !words.length) { root.append(emptyAll()); return root; }
+
+  /** a searchable list of saved words, with the export button */
+  function wordsPanel(list, empty) {
+    const listEl = h('div.list');
+    const input = h('input', { type: 'search', placeholder: '搜索单词、释义或语境', oninput: () => paintList() });
+    const exportBtn = h('button.btn.sm', {
+      title: '导出为 CSV（可导入 Anki 等工具）',
+      onclick: async () => {
+        const r = await gloss.vocab.exportCsv();
+        if (r.ok && r.data) toast('已导出'); else if (!r.ok) toast(r.error);
+      },
+    }, icon('download', 14), '导出');
+    function paintList() {
+      const q = input.value.trim().toLowerCase();
+      const shownWords = list.filter((w) => !q || [w.text, w.translation, ...w.contexts.map((c) => c.sentence)].join('\n').toLowerCase().includes(q));
+      replace(listEl, ...(shownWords.length
+        ? shownWords.map((w) => row(w, titles, ielts && tab === 'all'))
+        : [h('p.muted', { style: { padding: '28px 4px' } }, '没有匹配的结果')]));
+    }
+    paintList();
+    const t = Date.now();
+    const due = list.filter((w) => GlossSrs.isDue(w.srs, t)).length;
+    const mastered = list.filter((w) => GlossSrs.isMastered(w.srs)).length;
+    return {
+      sub: `共 ${list.length} 个${due ? ` · ${due} 个待复习` : ''}${mastered ? ` · ${mastered} 个已掌握` : ''}`,
+      actions: list.length ? [h('label.search', icon('search', 15), input), exportBtn] : [],
+      body: list.length ? listEl : empty(),
+    };
   }
 
-  const list = h('div.list');
-  const input = h('input', { type: 'search', placeholder: '搜索单词、释义或语境', oninput: () => paint() });
-  const exportBtn = h('button.btn.sm', {
-    title: '导出为 CSV（可导入 Anki 等工具）',
-    onclick: async () => {
-      const r = await gloss.vocab.exportCsv();
-      if (r.ok && r.data) toast('已导出'); else if (!r.ok) toast(r.error);
-    },
-  }, icon('download', 14), '导出');
-
-  root.append(
-    h('header.page-head', h('div', h('h1', '生词本'), h('p.sub', sub)),
-      h('div.head-actions', h('label.search', icon('search', 15), input), exportBtn)),
-    list);
-
-  function paint() {
-    const q = input.value.trim().toLowerCase();
-    const shown = words.filter((w) => !q || [w.text, w.translation, ...w.contexts.map((c) => c.sentence)].join('\n').toLowerCase().includes(q));
-    replace(list, ...(shown.length
-      ? shown.map((w) => row(w, titles))
-      : [h('p.muted', { style: { padding: '28px 4px' } }, '没有匹配的结果')]));
+  async function paint() {
+    let sub; let actions = []; let body;
+    if (tab === 'list') {
+      sub = '雅思备考词表：学术词汇与通用高频词';
+      body = await Exam.body();
+    } else {
+      const p = wordsPanel(tab === 'ielts' ? ieltsWords : words, tab === 'ielts' ? emptyIelts : emptyAll);
+      ({ sub, actions, body } = p);
+    }
+    const tabsEl = ielts ? h('div.tabs.vocab-tabs', VOCAB_TABS.map(([id, label]) => h('button', {
+      className: id === tab ? 'on' : '',
+      onclick: () => { tab = id; vocabTab.set(id); paint(); },
+    }, id === 'list' ? label : `${label} ${counts[id]}`))) : null;
+    replace(root,
+      h('header.page-head', h('div', h('h1', '生词本'), h('p.sub', sub)), actions.length ? h('div.head-actions', actions) : null),
+      tabsEl, body);
   }
-  paint();
+  await paint();
   return root;
 }
 
-function row(w, titles) {
+function row(w, titles, goalTag) {
   let open = false;
   const first = w.contexts[0];
   const detail = h('div.detail', { hidden: true });
@@ -158,6 +219,7 @@ function row(w, titles) {
   h('div.row-top',
     h('span.word', w.text),
     w.phonetic && h('span.phon', w.phonetic),
+    goalTag && GlossGoals.inGoal(w, 'ielts') && h('span.goal-tag', '雅思'),
     h('span.acts',
       h('button.icon-btn', { title: '朗读', onclick: (e) => { e.stopPropagation(); speakOrToast(w.text); } }, icon('speaker', 15)), del),
     h('span.when', timeAgo(w.createdAt))),
@@ -194,11 +256,24 @@ const nextDueText = () => {
   return '';
 };
 
+const reviewAll = {
+  get() { try { return localStorage.getItem('facet.review.all') === '1'; } catch { return false; } },
+  set(v) { try { localStorage.setItem('facet.review.all', v ? '1' : '0'); } catch { /* ignore */ } },
+};
+
 async function reviewView() {
-  const queue = await gloss.vocab.due();
+  // With the IELTS goal, review the IELTS words, or everything if the learner switches the scope
+  const ielts = settings.goal === 'ielts';
+  const everything = !ielts || reviewAll.get();
+  const queue = await gloss.vocab.due(everything ? 'general' : 'ielts');
   const root = h('div.review');
+  const scopeBar = ielts ? h('div.scope-bar', h('span.chips-label', '复习范围'),
+    [[false, '雅思生词'], [true, '全部生词']].map(([all, label]) => h('button', {
+      className: `chipbtn${all === everything ? ' on' : ''}`,
+      onclick: () => { reviewAll.set(all); go('review'); },
+    }, label))) : null;
   if (!queue.length) {
-    root.append(h('div.done', h('div.ring', icon('check', 26)),
+    root.append(scopeBar, h('div.done', h('div.ring', icon('check', 26)),
       h('h2', stats.total ? '现在没有需要复习的词' : '还没有可复习的词'),
       h('p', stats.total ? (nextDueText() || '新保存的词会自动加入复习队列。') : (IS_WEB ? '先去读文章，点词保存下来。' : '先去读文章或截图翻译，把生词保存下来。')),
       stats.total ? rhythmNote() : null));
@@ -211,7 +286,7 @@ async function reviewView() {
   function paint() {
     if (i >= total) {
       const nextEl = h('p');
-      replace(root, h('div.done',
+      replace(root, scopeBar, h('div.done',
         h('h2', '本轮完成'), h('p', `复习了 ${new Set(queue.map((q) => q.id)).size} 个词`), nextEl,
         h('button.btn.primary', { style: { marginTop: '12px' }, onclick: () => go('vocab') }, '返回生词本'),
         rhythmNote()));
@@ -234,7 +309,8 @@ async function reviewView() {
     }
     const grade = (g, label, key) => h('button.btn', { className: `btn${g === 'good' ? ' primary' : ''}`, disabled: busy, onclick: () => answer(g) },
       h('span', label), h('small', COARSE ? duration(w.preview[g]) : `${key} · ${duration(w.preview[g])}`));
-    replace(root, 
+    replace(root,
+      scopeBar,
       h('div.progress', h('span', `${Math.min(i + 1, total)} / ${total}`), h('div.bar', h('i', { style: { width: `${(i / total) * 100}%` } }))),
       card,
       h('div.actions', revealed
@@ -425,6 +501,9 @@ async function settingsView() {
     IS_WEB ? null : h('section.group', h('h2', '截图'),
       field('截图快捷键', '在任何界面按下即可开始框选', rec)),
     translateGroup,
+    h('section.group', h('h2', '雅思备考'),
+      field('标出学术词', '学习目标为“雅思”时，在文章里用虚线下划线标出你还没接触过的学术词汇（NAWL）',
+        h('label.switch', h('input', { type: 'checkbox', checked: settings.examMarks !== false, onchange: (e) => save({ examMarks: e.target.checked }) }), h('i')))),
     h('section.group', h('h2', '复习'), rhythmNote()),
     IS_WEB ? null : h('section.group', h('h2', '通用'),
       field('开机自动启动', '启动后在托盘中等待，不打开窗口', login)),

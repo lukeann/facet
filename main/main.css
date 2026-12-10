@@ -254,3 +254,48 @@ body { -webkit-tap-highlight-color: transparent; }
   .disc-filters .tabs { justify-self: stretch; display: flex; }
   .disc-filters .tabs button { flex: 1; }
 }
+
+/* ---- IELTS word lists ---- */
+.article .w.ac { text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.xprogress { margin: 2px 0 14px; }
+.xdesc { margin: 0 0 8px; font-size: 13px; color: var(--text-2); }
+.xnum { display: flex; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; font-size: 13px; color: var(--text-2); }
+.xnum b { font-size: 24px; font-weight: 700; color: var(--text); }
+.xbar { display: flex; height: 8px; border-radius: 999px; background: var(--sunken); overflow: hidden; }
+.xbar i { display: block; height: 100%; }
+.xbar .k { background: var(--accent); }
+.xbar .l { background: var(--lv1); }
+.xprogress + .chips { margin-bottom: 8px; }
+.xlist { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.xrow { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 11px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.xrow:hover { background: var(--accent-soft); }
+.xrow.sel { background: var(--mark); }
+.xrow .rk { flex: none; min-width: 34px; font-size: 12px; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+.xrow .xw { font: 600 17px/1.4 var(--serif); }
+.xrow.done .xw { color: var(--text-3); }
+.xrow .xf { font-size: 12px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xrow .xs { flex: none; font-size: 12px; color: var(--text-3); }
+.xrow .xs.known { color: var(--accent); }
+.xmore { display: flex; justify-content: center; padding: 16px 0 6px; }
+.xcredit { margin-top: 22px; font-size: 12px; line-height: 1.7; }
+@media (max-width: 720px) {
+  .xrow .xf { display: none; }
+}
+
+/* ---- learning goal ---- */
+.goalbar { position: sticky; top: 0; z-index: 6; background: var(--bg); border-bottom: 1px solid var(--line); }
+.goalbar-in { display: flex; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto; padding: 9px 36px; }
+.goalbar .tabs { margin: 0; }
+.goalbar .goal-hint { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.goal-label { font-size: 12px; color: var(--text-3); flex: none; }
+.goal-tag { flex: none; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; line-height: 18px; }
+.vocab-tabs { margin-bottom: 12px; }
+.xintro { margin: 0 0 12px; color: var(--text-3); font-size: 13px; line-height: 1.6; }
+.xtools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.scope-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+@media (max-width: 760px) {
+  .goalbar-in { padding: 8px 16px; }
+  .goalbar .goal-hint { display: none; }
+  .xtools .search { flex: 1; min-width: 0; }
+}
+.review { min-height: calc(100% - 54px); }

@@ -32,9 +32,9 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// tools/content/net.js
+// D:/软件开发/gloss/tools/content/net.js
 var require_net = __commonJS({
-  "tools/content/net.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/tools/content/net.js"(exports2, module2) {
     "use strict";
     var crypto = require("node:crypto");
     var UA = "FacetContentBuilder/1.0 (+https://github.com/lukeann/facet; reading app for English learners)";
@@ -108,9 +108,9 @@ var require_net = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/symbols.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/symbols.js
 var require_symbols = __commonJS({
-  "node_modules/linkedom/cjs/shared/symbols.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/symbols.js"(exports2) {
     "use strict";
     var CHANGED = /* @__PURE__ */ Symbol("changed");
     exports2.CHANGED = CHANGED;
@@ -159,9 +159,9 @@ var require_symbols = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode-codepoint.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode-codepoint.js
 var require_decode_codepoint = __commonJS({
-  "node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode-codepoint.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode-codepoint.js"(exports2) {
     "use strict";
     var _a;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -223,9 +223,9 @@ var require_decode_codepoint = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/decode-shared.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/decode-shared.js
 var require_decode_shared = __commonJS({
-  "node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/decode-shared.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/decode-shared.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.decodeBase64 = decodeBase64;
@@ -260,9 +260,9 @@ var require_decode_shared = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-html.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-html.js
 var require_decode_data_html = __commonJS({
-  "node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-html.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-html.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.htmlDecodeTree = void 0;
@@ -271,9 +271,9 @@ var require_decode_data_html = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-xml.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-xml.js
 var require_decode_data_xml = __commonJS({
-  "node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-xml.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/generated/decode-data-xml.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.xmlDecodeTree = void 0;
@@ -282,9 +282,9 @@ var require_decode_data_xml = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/bin-trie-flags.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/bin-trie-flags.js
 var require_bin_trie_flags = __commonJS({
-  "node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/bin-trie-flags.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/internal/bin-trie-flags.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.BinTrieFlags = void 0;
@@ -298,9 +298,9 @@ var require_bin_trie_flags = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode.js
 var require_decode = __commonJS({
-  "node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/entities/dist/commonjs/decode.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.xmlDecodeTree = exports2.htmlDecodeTree = exports2.replaceCodePoint = exports2.fromCodePoint = exports2.decodeCodePoint = exports2.EntityDecoder = exports2.DecodingMode = void 0;
@@ -738,9 +738,9 @@ var require_decode = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/dist/commonjs/Tokenizer.js
+// D:/软件开发/gloss/node_modules/htmlparser2/dist/commonjs/Tokenizer.js
 var require_Tokenizer = __commonJS({
-  "node_modules/htmlparser2/dist/commonjs/Tokenizer.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/dist/commonjs/Tokenizer.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.QuoteType = void 0;
@@ -1452,9 +1452,9 @@ var require_Tokenizer = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/dist/commonjs/Parser.js
+// D:/软件开发/gloss/node_modules/htmlparser2/dist/commonjs/Parser.js
 var require_Parser = __commonJS({
-  "node_modules/htmlparser2/dist/commonjs/Parser.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/dist/commonjs/Parser.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -1947,9 +1947,9 @@ var require_Parser = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domelementtype/lib/index.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domelementtype/lib/index.js
 var require_lib = __commonJS({
-  "node_modules/htmlparser2/node_modules/domelementtype/lib/index.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domelementtype/lib/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Doctype = exports2.CDATA = exports2.Tag = exports2.Style = exports2.Script = exports2.Comment = exports2.Directive = exports2.Text = exports2.Root = exports2.isTag = exports2.ElementType = void 0;
@@ -1981,9 +1981,9 @@ var require_lib = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domhandler/lib/node.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domhandler/lib/node.js
 var require_node = __commonJS({
-  "node_modules/htmlparser2/node_modules/domhandler/lib/node.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domhandler/lib/node.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
       var extendStatics = function(d, b) {
@@ -2415,9 +2415,9 @@ var require_node = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domhandler/lib/index.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domhandler/lib/index.js
 var require_lib2 = __commonJS({
-  "node_modules/htmlparser2/node_modules/domhandler/lib/index.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domhandler/lib/index.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -2574,9 +2574,9 @@ var require_lib2 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-html.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-html.js
 var require_decode_data_html2 = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-html.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-html.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = new Uint16Array(
@@ -2588,9 +2588,9 @@ var require_decode_data_html2 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-xml.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-xml.js
 var require_decode_data_xml2 = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-xml.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/decode-data-xml.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = new Uint16Array(
@@ -2602,9 +2602,9 @@ var require_decode_data_xml2 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode_codepoint.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode_codepoint.js
 var require_decode_codepoint2 = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode_codepoint.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode_codepoint.js"(exports2) {
     "use strict";
     var _a;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2666,9 +2666,9 @@ var require_decode_codepoint2 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode.js
 var require_decode2 = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/decode.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -3025,9 +3025,9 @@ var require_decode2 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/encode-html.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/encode-html.js
 var require_encode_html = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/encode-html.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/generated/encode-html.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     function restoreDiff(arr) {
@@ -3040,9 +3040,9 @@ var require_encode_html = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/escape.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/escape.js
 var require_escape = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/escape.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/escape.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.escapeText = exports2.escapeAttribute = exports2.escapeUTF8 = exports2.escape = exports2.encodeXML = exports2.getCodePoint = exports2.xmlReplacer = void 0;
@@ -3113,9 +3113,9 @@ var require_escape = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/encode.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/encode.js
 var require_encode = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/encode.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/encode.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -3168,9 +3168,9 @@ var require_encode = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/index.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/index.js
 var require_lib3 = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/index.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/node_modules/entities/lib/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.decodeXMLStrict = exports2.decodeHTML5Strict = exports2.decodeHTML4Strict = exports2.decodeHTML5 = exports2.decodeHTML4 = exports2.decodeHTMLAttribute = exports2.decodeHTMLStrict = exports2.decodeHTML = exports2.decodeXML = exports2.DecodingMode = exports2.EntityDecoder = exports2.encodeHTML5 = exports2.encodeHTML4 = exports2.encodeNonAsciiHTML = exports2.encodeHTML = exports2.escapeText = exports2.escapeAttribute = exports2.escapeUTF8 = exports2.escape = exports2.encodeXML = exports2.encode = exports2.decodeStrict = exports2.decode = exports2.EncodingMode = exports2.EntityLevel = void 0;
@@ -3298,9 +3298,9 @@ var require_lib3 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/lib/foreignNames.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/lib/foreignNames.js
 var require_foreignNames = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/lib/foreignNames.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/lib/foreignNames.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.attributeNames = exports2.elementNames = void 0;
@@ -3411,9 +3411,9 @@ var require_foreignNames = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/dom-serializer/lib/index.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/dom-serializer/lib/index.js
 var require_lib4 = __commonJS({
-  "node_modules/htmlparser2/node_modules/dom-serializer/lib/index.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/dom-serializer/lib/index.js"(exports2) {
     "use strict";
     var __assign = exports2 && exports2.__assign || function() {
       __assign = Object.assign || function(t) {
@@ -3611,9 +3611,9 @@ var require_lib4 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/stringify.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/stringify.js
 var require_stringify = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/stringify.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/stringify.js"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -3669,9 +3669,9 @@ var require_stringify = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/traversal.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/traversal.js
 var require_traversal = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/traversal.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/traversal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getChildren = getChildren2;
@@ -3733,9 +3733,9 @@ var require_traversal = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/manipulation.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/manipulation.js
 var require_manipulation = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/manipulation.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/manipulation.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.removeElement = removeElement2;
@@ -3836,9 +3836,9 @@ var require_manipulation = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/querying.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/querying.js
 var require_querying = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/querying.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/querying.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.filter = filter2;
@@ -3933,9 +3933,9 @@ var require_querying = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/legacy.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/legacy.js
 var require_legacy = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/legacy.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/legacy.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.testElement = testElement2;
@@ -4051,9 +4051,9 @@ var require_legacy = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/helpers.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/helpers.js
 var require_helpers = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/helpers.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DocumentPosition = void 0;
@@ -4143,9 +4143,9 @@ var require_helpers = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/feeds.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/feeds.js
 var require_feeds = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/feeds.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/feeds.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getFeed = getFeed2;
@@ -4283,9 +4283,9 @@ var require_feeds = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/node_modules/domutils/lib/index.js
+// D:/软件开发/gloss/node_modules/htmlparser2/node_modules/domutils/lib/index.js
 var require_lib5 = __commonJS({
-  "node_modules/htmlparser2/node_modules/domutils/lib/index.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/node_modules/domutils/lib/index.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -4334,9 +4334,9 @@ var require_lib5 = __commonJS({
   }
 });
 
-// node_modules/htmlparser2/dist/commonjs/index.js
+// D:/软件开发/gloss/node_modules/htmlparser2/dist/commonjs/index.js
 var require_commonjs = __commonJS({
-  "node_modules/htmlparser2/dist/commonjs/index.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/htmlparser2/dist/commonjs/index.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -4435,9 +4435,9 @@ var require_commonjs = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/constants.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/constants.js
 var require_constants = __commonJS({
-  "node_modules/linkedom/cjs/shared/constants.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/constants.js"(exports2) {
     "use strict";
     var NODE_END = -1;
     exports2.NODE_END = NODE_END;
@@ -4486,9 +4486,9 @@ var require_constants = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/object.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/object.js
 var require_object = __commonJS({
-  "node_modules/linkedom/cjs/shared/object.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/object.js"(exports2) {
     "use strict";
     var {
       assign,
@@ -4509,9 +4509,9 @@ var require_object = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/utils.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/utils.js
 var require_utils = __commonJS({
-  "node_modules/linkedom/cjs/shared/utils.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/utils.js"(exports2) {
     "use strict";
     var { ELEMENT_NODE } = require_constants();
     var { END, MIME, NEXT, PREV } = require_symbols();
@@ -4570,18 +4570,18 @@ var require_utils = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/shadow-roots.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/shadow-roots.js
 var require_shadow_roots = __commonJS({
-  "node_modules/linkedom/cjs/shared/shadow-roots.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/shadow-roots.js"(exports2) {
     "use strict";
     var shadowRoots = /* @__PURE__ */ new WeakMap();
     exports2.shadowRoots = shadowRoots;
   }
 });
 
-// node_modules/linkedom/cjs/interface/custom-element-registry.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/custom-element-registry.js
 var require_custom_element_registry = __commonJS({
-  "node_modules/linkedom/cjs/interface/custom-element-registry.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/custom-element-registry.js"(exports2) {
     "use strict";
     var { ELEMENT_NODE } = require_constants();
     var { END, NEXT, UPGRADE } = require_symbols();
@@ -4746,9 +4746,9 @@ var require_custom_element_registry = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/parse-from-string.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/parse-from-string.js
 var require_parse_from_string = __commonJS({
-  "node_modules/linkedom/cjs/shared/parse-from-string.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/parse-from-string.js"(exports2) {
     "use strict";
     var HTMLParser2 = require_commonjs();
     var { ELEMENT_NODE, SVG_NAMESPACE } = require_constants();
@@ -4855,9 +4855,9 @@ var require_parse_from_string = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/register-html-class.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/register-html-class.js
 var require_register_html_class = __commonJS({
-  "node_modules/linkedom/cjs/shared/register-html-class.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/register-html-class.js"(exports2) {
     "use strict";
     var htmlClasses = /* @__PURE__ */ new Map();
     exports2.htmlClasses = htmlClasses;
@@ -4871,9 +4871,9 @@ var require_register_html_class = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/jsdon.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/jsdon.js
 var require_jsdon = __commonJS({
-  "node_modules/linkedom/cjs/shared/jsdon.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/jsdon.js"(exports2) {
     "use strict";
     var {
       NODE_END,
@@ -4948,9 +4948,9 @@ var require_jsdon = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/mutation-observer.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/mutation-observer.js
 var require_mutation_observer = __commonJS({
-  "node_modules/linkedom/cjs/interface/mutation-observer.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/mutation-observer.js"(exports2) {
     "use strict";
     var { MUTATION_OBSERVER } = require_symbols();
     var createRecord = (type, target, element, addedNodes, removedNodes, attributeName, oldValue) => ({
@@ -5113,9 +5113,9 @@ var require_mutation_observer = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/attributes.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/attributes.js
 var require_attributes = __commonJS({
-  "node_modules/linkedom/cjs/shared/attributes.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/attributes.js"(exports2) {
     "use strict";
     var { CLASS_LIST, NEXT, PREV, VALUE } = require_symbols();
     var { knownAdjacent, knownSiblings } = require_utils();
@@ -5208,9 +5208,9 @@ var require_attributes = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/event-target.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/event-target.js
 var require_event_target = __commonJS({
-  "node_modules/linkedom/cjs/interface/event-target.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/event-target.js"(exports2) {
     "use strict";
     var wm = /* @__PURE__ */ new WeakMap();
     function dispatch(event, listener) {
@@ -5284,9 +5284,9 @@ var require_event_target = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/node-list.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/node-list.js
 var require_node_list = __commonJS({
-  "node_modules/linkedom/cjs/interface/node-list.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/node-list.js"(exports2) {
     "use strict";
     var NodeList = class extends Array {
       item(i) {
@@ -5297,9 +5297,9 @@ var require_node_list = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/node.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/node.js
 var require_node2 = __commonJS({
-  "node_modules/linkedom/cjs/interface/node.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/node.js"(exports2) {
     "use strict";
     var {
       ELEMENT_NODE,
@@ -5560,9 +5560,9 @@ var require_node2 = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/text-escaper.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/text-escaper.js
 var require_text_escaper = __commonJS({
-  "node_modules/linkedom/cjs/shared/text-escaper.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/text-escaper.js"(exports2) {
     "use strict";
     var { replace } = "";
     var ca = /[<>&\xA0]/g;
@@ -5578,9 +5578,9 @@ var require_text_escaper = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/attr.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/attr.js
 var require_attr = __commonJS({
-  "node_modules/linkedom/cjs/interface/attr.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/attr.js"(exports2) {
     "use strict";
     var { ATTRIBUTE_NODE } = require_constants();
     var { CHANGED, VALUE } = require_symbols();
@@ -5634,9 +5634,9 @@ var require_attr = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/node.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/node.js
 var require_node3 = __commonJS({
-  "node_modules/linkedom/cjs/shared/node.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/node.js"(exports2) {
     "use strict";
     var {
       CDATA_SECTION_NODE,
@@ -5688,9 +5688,9 @@ var require_node3 = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/mixin/non-document-type-child-node.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/mixin/non-document-type-child-node.js
 var require_non_document_type_child_node = __commonJS({
-  "node_modules/linkedom/cjs/mixin/non-document-type-child-node.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/mixin/non-document-type-child-node.js"(exports2) {
     "use strict";
     var { ELEMENT_NODE } = require_constants();
     var { nextSibling, previousSibling } = require_node3();
@@ -5711,9 +5711,9 @@ var require_non_document_type_child_node = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/mixin/child-node.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/mixin/child-node.js
 var require_child_node = __commonJS({
-  "node_modules/linkedom/cjs/mixin/child-node.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/mixin/child-node.js"(exports2) {
     "use strict";
     var { ELEMENT_NODE } = require_constants();
     var { NEXT, PREV } = require_symbols();
@@ -5774,9 +5774,9 @@ var require_child_node = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/character-data.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/character-data.js
 var require_character_data = __commonJS({
-  "node_modules/linkedom/cjs/interface/character-data.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/character-data.js"(exports2) {
     "use strict";
     var { NEXT, PREV, VALUE } = require_symbols();
     var { String: String2 } = require_utils();
@@ -5876,9 +5876,9 @@ var require_character_data = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/cdata-section.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/cdata-section.js
 var require_cdata_section = __commonJS({
-  "node_modules/linkedom/cjs/interface/cdata-section.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/cdata-section.js"(exports2) {
     "use strict";
     var { CDATA_SECTION_NODE } = require_constants();
     var { VALUE } = require_symbols();
@@ -5899,9 +5899,9 @@ var require_cdata_section = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/comment.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/comment.js
 var require_comment = __commonJS({
-  "node_modules/linkedom/cjs/interface/comment.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/comment.js"(exports2) {
     "use strict";
     var { COMMENT_NODE } = require_constants();
     var { VALUE } = require_symbols();
@@ -5922,7 +5922,7 @@ var require_comment = __commonJS({
   }
 });
 
-// node_modules/boolbase/dist/index.js
+// D:/软件开发/gloss/node_modules/boolbase/dist/index.js
 function trueFunc() {
   return true;
 }
@@ -5930,14 +5930,14 @@ function falseFunc() {
   return false;
 }
 var init_dist = __esm({
-  "node_modules/boolbase/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/boolbase/dist/index.js"() {
   }
 });
 
-// node_modules/css-what/dist/types.js
+// D:/软件开发/gloss/node_modules/css-what/dist/types.js
 var SelectorType, AttributeAction;
 var init_types = __esm({
-  "node_modules/css-what/dist/types.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-what/dist/types.js"() {
     (function(SelectorType2) {
       SelectorType2["Attribute"] = "attribute";
       SelectorType2["Pseudo"] = "pseudo";
@@ -5964,7 +5964,7 @@ var init_types = __esm({
   }
 });
 
-// node_modules/css-what/dist/parse.js
+// D:/软件开发/gloss/node_modules/css-what/dist/parse.js
 function isTraversal(selector) {
   switch (selector.type) {
     case SelectorType.Adjacent:
@@ -6314,7 +6314,7 @@ function parseSelector(subselects2, selector, selectorIndex) {
 }
 var reName, reEscape, CharCode, actionTypes, unpackPseudos, pseudosToPseudoElements, stripQuotesFromPseudos;
 var init_parse = __esm({
-  "node_modules/css-what/dist/parse.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-what/dist/parse.js"() {
     init_types();
     reName = /^[^#\\]?(?:\\(?:[\da-f]{1,6}\s?|.)|[\w\u00B0-\uFFFF-])+/;
     reEscape = /\\([\da-f]{1,6}\s?|(\s)|.)/gi;
@@ -6377,21 +6377,21 @@ var init_parse = __esm({
   }
 });
 
-// node_modules/css-what/dist/index.js
+// D:/软件开发/gloss/node_modules/css-what/dist/index.js
 var init_dist2 = __esm({
-  "node_modules/css-what/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-what/dist/index.js"() {
     init_parse();
     init_types();
   }
 });
 
-// node_modules/domelementtype/dist/index.js
+// D:/软件开发/gloss/node_modules/domelementtype/dist/index.js
 function isTag(element) {
   return element.type === ElementType.Tag || element.type === ElementType.Script || element.type === ElementType.Style;
 }
 var ElementType, Root, Text, Directive, Comment, Script, Style, Tag, CDATA, Doctype;
 var init_dist3 = __esm({
-  "node_modules/domelementtype/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domelementtype/dist/index.js"() {
     (function(ElementType2) {
       ElementType2["Root"] = "root";
       ElementType2["Text"] = "text";
@@ -6415,7 +6415,7 @@ var init_dist3 = __esm({
   }
 });
 
-// node_modules/domhandler/dist/node.js
+// D:/软件开发/gloss/node_modules/domhandler/dist/node.js
 function isTag2(node) {
   return isTag(node);
 }
@@ -6432,19 +6432,19 @@ function hasChildren(node) {
   return Object.hasOwn(node, "children");
 }
 var init_node = __esm({
-  "node_modules/domhandler/dist/node.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domhandler/dist/node.js"() {
     init_dist3();
   }
 });
 
-// node_modules/domhandler/dist/index.js
+// D:/软件开发/gloss/node_modules/domhandler/dist/index.js
 var init_dist4 = __esm({
-  "node_modules/domhandler/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domhandler/dist/index.js"() {
     init_node();
   }
 });
 
-// node_modules/domutils/dist/querying.js
+// D:/软件开发/gloss/node_modules/domutils/dist/querying.js
 function filter(test, node, recurse = true, limit = Number.POSITIVE_INFINITY) {
   return find(test, Array.isArray(node) ? node : [node], recurse, limit);
 }
@@ -6513,12 +6513,12 @@ function findAll(test, nodes) {
   }
 }
 var init_querying = __esm({
-  "node_modules/domutils/dist/querying.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/querying.js"() {
     init_dist4();
   }
 });
 
-// node_modules/domutils/dist/legacy.js
+// D:/软件开发/gloss/node_modules/domutils/dist/legacy.js
 function getAttribCheck(attrib, value) {
   if (typeof value === "function") {
     return (element) => isTag2(element) && value(element.attribs[attrib]);
@@ -6559,7 +6559,7 @@ function getElementsByTagType(type, nodes, recurse = true, limit = Number.POSITI
 }
 var Checks;
 var init_legacy = __esm({
-  "node_modules/domutils/dist/legacy.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/legacy.js"() {
     init_dist4();
     init_querying();
     Checks = {
@@ -6588,7 +6588,7 @@ var init_legacy = __esm({
   }
 });
 
-// node_modules/entities/dist/escape.js
+// D:/软件开发/gloss/node_modules/entities/dist/escape.js
 function getEscape(char) {
   return char === 34 ? "&quot;" : char === 38 ? "&amp;" : char === 39 ? "&apos;" : char === 60 ? "&lt;" : char === 62 ? "&gt;" : "&nbsp;";
 }
@@ -6665,7 +6665,7 @@ function escapeText(data) {
 }
 var XML_BITSET_VALUE, xmlEncodeRegex, attributeEscapeRegex, textEscapeRegex;
 var init_escape = __esm({
-  "node_modules/entities/dist/escape.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/entities/dist/escape.js"() {
     XML_BITSET_VALUE = 1342177476;
     xmlEncodeRegex = /["&'<>\u0080-\uFFFF]/g;
     attributeEscapeRegex = /["&\u{A0}]/gu;
@@ -6673,10 +6673,10 @@ var init_escape = __esm({
   }
 });
 
-// node_modules/entities/dist/index.js
+// D:/软件开发/gloss/node_modules/entities/dist/index.js
 var EntityLevel, EncodingMode;
 var init_dist5 = __esm({
-  "node_modules/entities/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/entities/dist/index.js"() {
     init_escape();
     (function(EntityLevel2) {
       EntityLevel2[EntityLevel2["XML"] = 0] = "XML";
@@ -6692,16 +6692,16 @@ var init_dist5 = __esm({
   }
 });
 
-// node_modules/dom-serializer/dist/foreign-names.js
+// D:/软件开发/gloss/node_modules/dom-serializer/dist/foreign-names.js
 var elementNames, attributeNames;
 var init_foreign_names = __esm({
-  "node_modules/dom-serializer/dist/foreign-names.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/dom-serializer/dist/foreign-names.js"() {
     elementNames = new Map("altGlyph altGlyphDef altGlyphItem animateColor animateMotion animateTransform clipPath feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence foreignObject glyphRef linearGradient radialGradient textPath".split(" ").map((name) => [name.toLowerCase(), name]));
     attributeNames = new Map("definitionURL attributeName attributeType baseFrequency baseProfile calcMode clipPathUnits diffuseConstant edgeMode filterUnits glyphRef gradientTransform gradientUnits kernelMatrix kernelUnitLength keyPoints keySplines keyTimes lengthAdjust limitingConeAngle markerHeight markerUnits markerWidth maskContentUnits maskUnits numOctaves pathLength patternContentUnits patternTransform patternUnits pointsAtX pointsAtY pointsAtZ preserveAlpha preserveAspectRatio primitiveUnits refX refY repeatCount repeatDur requiredExtensions requiredFeatures specularConstant specularExponent spreadMethod startOffset stdDeviation stitchTiles surfaceScale systemLanguage tableValues targetX targetY textLength viewBox viewTarget xChannelSelector yChannelSelector zoomAndPan".split(" ").map((name) => [name.toLowerCase(), name]));
   }
 });
 
-// node_modules/dom-serializer/dist/index.js
+// D:/软件开发/gloss/node_modules/dom-serializer/dist/index.js
 function render(node, options = {}) {
   const nodes = "length" in node ? node : [node];
   const xmlMode = options.xmlMode ?? false;
@@ -6794,7 +6794,7 @@ function formatAttributes(attributes, options, xmlMode) {
 }
 var unencodedElements, voidElements, foreignElements, foreignModeIntegrationPoints, dist_default;
 var init_dist6 = __esm({
-  "node_modules/dom-serializer/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/dom-serializer/dist/index.js"() {
     init_dist3();
     init_dist5();
     init_foreign_names();
@@ -6806,7 +6806,7 @@ var init_dist6 = __esm({
   }
 });
 
-// node_modules/domutils/dist/stringify.js
+// D:/软件开发/gloss/node_modules/domutils/dist/stringify.js
 function getOuterHTML(node, options) {
   return dist_default(node, options);
 }
@@ -6845,14 +6845,14 @@ function innerText(node) {
   return "";
 }
 var init_stringify = __esm({
-  "node_modules/domutils/dist/stringify.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/stringify.js"() {
     init_dist6();
     init_dist3();
     init_dist4();
   }
 });
 
-// node_modules/domutils/dist/feeds.js
+// D:/软件开发/gloss/node_modules/domutils/dist/feeds.js
 function getFeed(document) {
   const feedRoot = getOneElement(isValidFeed, document);
   return feedRoot ? feedRoot.name === "feed" ? getAtomFeed(feedRoot) : getRssFeed(feedRoot) : null;
@@ -6962,7 +6962,7 @@ function isValidFeed(value) {
 }
 var MEDIA_KEYS_STRING, MEDIA_KEYS_INT;
 var init_feeds = __esm({
-  "node_modules/domutils/dist/feeds.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/feeds.js"() {
     init_legacy();
     init_stringify();
     MEDIA_KEYS_STRING = ["url", "type", "lang"];
@@ -6979,7 +6979,7 @@ var init_feeds = __esm({
   }
 });
 
-// node_modules/domutils/dist/helpers.js
+// D:/软件开发/gloss/node_modules/domutils/dist/helpers.js
 function removeSubsets(nodes) {
   let index = nodes.length;
   while (--index >= 0) {
@@ -7052,7 +7052,7 @@ function uniqueSort(nodes) {
 }
 var DocumentPosition;
 var init_helpers = __esm({
-  "node_modules/domutils/dist/helpers.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/helpers.js"() {
     init_dist4();
     (function(DocumentPosition2) {
       DocumentPosition2[DocumentPosition2["DISCONNECTED"] = 1] = "DISCONNECTED";
@@ -7064,7 +7064,7 @@ var init_helpers = __esm({
   }
 });
 
-// node_modules/domutils/dist/manipulation.js
+// D:/软件开发/gloss/node_modules/domutils/dist/manipulation.js
 function removeElement(element) {
   if (element.prev)
     element.prev.next = element.next;
@@ -7159,11 +7159,11 @@ function prepend(element, previous) {
   element.prev = previous;
 }
 var init_manipulation = __esm({
-  "node_modules/domutils/dist/manipulation.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/manipulation.js"() {
   }
 });
 
-// node_modules/domutils/dist/traversal.js
+// D:/软件开发/gloss/node_modules/domutils/dist/traversal.js
 function getChildren(element) {
   return hasChildren(element) ? element.children : [];
 }
@@ -7210,12 +7210,12 @@ function prevElementSibling(element) {
   return prev;
 }
 var init_traversal = __esm({
-  "node_modules/domutils/dist/traversal.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/traversal.js"() {
     init_dist4();
   }
 });
 
-// node_modules/domutils/dist/index.js
+// D:/软件开发/gloss/node_modules/domutils/dist/index.js
 var dist_exports2 = {};
 __export(dist_exports2, {
   DocumentPosition: () => DocumentPosition,
@@ -7255,7 +7255,7 @@ __export(dist_exports2, {
   uniqueSort: () => uniqueSort
 });
 var init_dist7 = __esm({
-  "node_modules/domutils/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/domutils/dist/index.js"() {
     init_feeds();
     init_helpers();
     init_legacy();
@@ -7266,7 +7266,7 @@ var init_dist7 = __esm({
   }
 });
 
-// node_modules/css-select/dist/attributes.js
+// D:/软件开发/gloss/node_modules/css-select/dist/attributes.js
 function escapeRegex(value) {
   return value.replace(reChars, "\\$&");
 }
@@ -7275,7 +7275,7 @@ function shouldIgnoreCase(selector, options) {
 }
 var reChars, whitespaceRe, caseInsensitiveAttributes, attributeRules;
 var init_attributes = __esm({
-  "node_modules/css-select/dist/attributes.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/attributes.js"() {
     init_dist();
     reChars = /[-[\]{}()*+?.,\\^$|#\s]/g;
     whitespaceRe = /\s/;
@@ -7439,7 +7439,7 @@ var init_attributes = __esm({
   }
 });
 
-// node_modules/css-select/dist/helpers/querying.js
+// D:/软件开发/gloss/node_modules/css-select/dist/helpers/querying.js
 function findAll2(query, nodes, options) {
   const { adapter, xmlMode = false } = options;
   const result = [];
@@ -7515,14 +7515,14 @@ function getElementParent(node, adapter) {
   return parent != null && adapter.isTag(parent) ? parent : null;
 }
 var init_querying2 = __esm({
-  "node_modules/css-select/dist/helpers/querying.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/helpers/querying.js"() {
   }
 });
 
-// node_modules/css-select/dist/pseudo-selectors/aliases.js
+// D:/软件开发/gloss/node_modules/css-select/dist/pseudo-selectors/aliases.js
 var textControl, aliases;
 var init_aliases = __esm({
-  "node_modules/css-select/dist/pseudo-selectors/aliases.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/pseudo-selectors/aliases.js"() {
     textControl = "input:is([type=text i],[type=search i],[type=url i],[type=tel i],[type=email i],[type=password i],[type=date i],[type=month i],[type=week i],[type=time i],[type=datetime-local i],[type=number i])";
     aliases = {
       // Links
@@ -7566,7 +7566,7 @@ var init_aliases = __esm({
   }
 });
 
-// node_modules/nth-check/dist/compile.js
+// D:/软件开发/gloss/node_modules/nth-check/dist/compile.js
 function compile(parsed) {
   const a = parsed[0];
   const b = parsed[1] - 1;
@@ -7583,12 +7583,12 @@ function compile(parsed) {
   return a > 1 ? (index) => index >= b && index % absA === bModulo : (index) => index <= b && index % absA === bModulo;
 }
 var init_compile = __esm({
-  "node_modules/nth-check/dist/compile.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/nth-check/dist/compile.js"() {
     init_dist();
   }
 });
 
-// node_modules/nth-check/dist/parse.js
+// D:/软件开发/gloss/node_modules/nth-check/dist/parse.js
 function parse2(formula) {
   formula = formula.trim().toLowerCase();
   switch (formula) {
@@ -7649,25 +7649,25 @@ function parse2(formula) {
 }
 var whitespace, ZERO, NINE;
 var init_parse2 = __esm({
-  "node_modules/nth-check/dist/parse.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/nth-check/dist/parse.js"() {
     whitespace = /* @__PURE__ */ new Set([9, 10, 12, 13, 32]);
     ZERO = "0".charCodeAt(0);
     NINE = "9".charCodeAt(0);
   }
 });
 
-// node_modules/nth-check/dist/index.js
+// D:/软件开发/gloss/node_modules/nth-check/dist/index.js
 function nthCheck(formula) {
   return compile(parse2(formula));
 }
 var init_dist8 = __esm({
-  "node_modules/nth-check/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/nth-check/dist/index.js"() {
     init_compile();
     init_parse2();
   }
 });
 
-// node_modules/css-select/dist/helpers/cache.js
+// D:/软件开发/gloss/node_modules/css-select/dist/helpers/cache.js
 function cacheParentResults(next, { adapter, cacheResults }, matches) {
   if (cacheResults === false || typeof WeakMap === "undefined") {
     return (element) => next(element) && matches(element);
@@ -7697,22 +7697,22 @@ function cacheParentResults(next, { adapter, cacheResults }, matches) {
   };
 }
 var init_cache = __esm({
-  "node_modules/css-select/dist/helpers/cache.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/helpers/cache.js"() {
     init_querying2();
   }
 });
 
-// node_modules/css-select/dist/helpers/options.js
+// D:/软件开发/gloss/node_modules/css-select/dist/helpers/options.js
 function copyOptions(options) {
   const { context: _, rootFunc: __, ...copied } = options;
   return copied;
 }
 var init_options = __esm({
-  "node_modules/css-select/dist/helpers/options.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/helpers/options.js"() {
   }
 });
 
-// node_modules/css-select/dist/pseudo-selectors/filters.js
+// D:/软件开发/gloss/node_modules/css-select/dist/pseudo-selectors/filters.js
 function extendedFilter(tag, range) {
   if (range[0] !== "*" && range[0] !== tag[0])
     return false;
@@ -7788,7 +7788,7 @@ function dynamicStatePseudo(name) {
 }
 var nthOfRegex, filters;
 var init_filters = __esm({
-  "node_modules/css-select/dist/pseudo-selectors/filters.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/pseudo-selectors/filters.js"() {
     init_dist();
     init_dist2();
     init_dist8();
@@ -7851,7 +7851,7 @@ var init_filters = __esm({
   }
 });
 
-// node_modules/css-select/dist/pseudo-selectors/pseudos.js
+// D:/软件开发/gloss/node_modules/css-select/dist/pseudo-selectors/pseudos.js
 function verifyPseudoArguments(pseudoClassCondition, name, subselect, argumentIndex) {
   if (subselect === null) {
     if (pseudoClassCondition.length > argumentIndex) {
@@ -7863,7 +7863,7 @@ function verifyPseudoArguments(pseudoClassCondition, name, subselect, argumentIn
 }
 var isDocumentWhiteSpace, pseudos;
 var init_pseudos = __esm({
-  "node_modules/css-select/dist/pseudo-selectors/pseudos.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/pseudo-selectors/pseudos.js"() {
     isDocumentWhiteSpace = /^[ \t\r\n]*$/;
     pseudos = {
       empty(element, { adapter }) {
@@ -7934,7 +7934,7 @@ var init_pseudos = __esm({
   }
 });
 
-// node_modules/css-select/dist/helpers/selectors.js
+// D:/软件开发/gloss/node_modules/css-select/dist/helpers/selectors.js
 function isTraversal2(token) {
   return token.type === "_flexibleDescendant" || isTraversal(token);
 }
@@ -8016,18 +8016,18 @@ function includesScopePseudo(t) {
   return t.type === SelectorType.Pseudo && (t.name === "scope" || Array.isArray(t.data) && t.data.some((data) => data.some(includesScopePseudo)));
 }
 var init_selectors = __esm({
-  "node_modules/css-select/dist/helpers/selectors.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/helpers/selectors.js"() {
     init_dist2();
   }
 });
 
-// node_modules/css-select/dist/pseudo-selectors/subselects.js
+// D:/软件开发/gloss/node_modules/css-select/dist/pseudo-selectors/subselects.js
 function hasDependsOnCurrentElement(selector) {
   return selector.some((sel) => sel.length > 0 && (isTraversal2(sel[0]) || sel.some(includesScopePseudo)));
 }
 var PLACEHOLDER_ELEMENT, is, subselects;
 var init_subselects = __esm({
-  "node_modules/css-select/dist/pseudo-selectors/subselects.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/pseudo-selectors/subselects.js"() {
     init_dist();
     init_cache();
     init_options();
@@ -8085,7 +8085,7 @@ var init_subselects = __esm({
   }
 });
 
-// node_modules/css-select/dist/pseudo-selectors/index.js
+// D:/软件开发/gloss/node_modules/css-select/dist/pseudo-selectors/index.js
 function compilePseudoSelector(next, selector, options, context, compileToken2) {
   const { name, data } = selector;
   if (Array.isArray(data)) {
@@ -8118,7 +8118,7 @@ function compilePseudoSelector(next, selector, options, context, compileToken2) 
   throw new Error(`Unknown pseudo-class :${name}`);
 }
 var init_pseudo_selectors = __esm({
-  "node_modules/css-select/dist/pseudo-selectors/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/pseudo-selectors/index.js"() {
     init_dist2();
     init_aliases();
     init_filters();
@@ -8127,7 +8127,7 @@ var init_pseudo_selectors = __esm({
   }
 });
 
-// node_modules/css-select/dist/general.js
+// D:/软件开发/gloss/node_modules/css-select/dist/general.js
 function compileGeneralSelector(next, selector, options, context, compileToken2, hasExpensiveSubselector) {
   const { adapter, equals, cacheResults } = options;
   switch (selector.type) {
@@ -8265,7 +8265,7 @@ function compileGeneralSelector(next, selector, options, context, compileToken2,
   }
 }
 var init_general = __esm({
-  "node_modules/css-select/dist/general.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/general.js"() {
     init_dist2();
     init_attributes();
     init_querying2();
@@ -8273,7 +8273,7 @@ var init_general = __esm({
   }
 });
 
-// node_modules/css-select/dist/compile.js
+// D:/软件开发/gloss/node_modules/css-select/dist/compile.js
 function absolutize(token, { adapter }, context) {
   const hasContext = !!context?.every((element) => element === PLACEHOLDER_ELEMENT || adapter.isTag(element) && getElementParent(element, adapter) !== null);
   for (const t of token) {
@@ -8335,7 +8335,7 @@ function or(a, b) {
 }
 var DESCENDANT_TOKEN, FLEXIBLE_DESCENDANT_TOKEN, SCOPE_TOKEN;
 var init_compile2 = __esm({
-  "node_modules/css-select/dist/compile.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/compile.js"() {
     init_dist();
     init_dist2();
     init_general();
@@ -8354,7 +8354,7 @@ var init_compile2 = __esm({
   }
 });
 
-// node_modules/css-select/dist/index.js
+// D:/软件开发/gloss/node_modules/css-select/dist/index.js
 var dist_exports4 = {};
 __export(dist_exports4, {
   _compileUnsafe: () => _compileUnsafe,
@@ -8409,7 +8409,7 @@ function is2(element, query, options) {
 }
 var defaultEquals, defaultOptions, selectAll, selectOne, dist_default2;
 var init_dist9 = __esm({
-  "node_modules/css-select/dist/index.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/css-select/dist/index.js"() {
     init_dist();
     init_dist2();
     init_dist4();
@@ -8427,9 +8427,9 @@ var init_dist9 = __esm({
   }
 });
 
-// node_modules/linkedom/cjs/shared/matches.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/matches.js
 var require_matches = __commonJS({
-  "node_modules/linkedom/cjs/shared/matches.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/matches.js"(exports2) {
     "use strict";
     var CSSselect = (init_dist9(), __toCommonJS(dist_exports4));
     var { ELEMENT_NODE, TEXT_NODE } = require_constants();
@@ -8531,9 +8531,9 @@ var require_matches = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/text.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/text.js
 var require_text = __commonJS({
-  "node_modules/linkedom/cjs/interface/text.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/text.js"(exports2) {
     "use strict";
     var { TEXT_NODE } = require_constants();
     var { VALUE } = require_symbols();
@@ -8575,9 +8575,9 @@ var require_text = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/mixin/parent-node.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/mixin/parent-node.js
 var require_parent_node = __commonJS({
-  "node_modules/linkedom/cjs/mixin/parent-node.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/mixin/parent-node.js"(exports2) {
     "use strict";
     var {
       ATTRIBUTE_NODE,
@@ -8825,9 +8825,9 @@ var require_parent_node = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/mixin/non-element-parent-node.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/mixin/non-element-parent-node.js
 var require_non_element_parent_node = __commonJS({
-  "node_modules/linkedom/cjs/mixin/non-element-parent-node.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/mixin/non-element-parent-node.js"(exports2) {
     "use strict";
     var { ELEMENT_NODE } = require_constants();
     var { END, NEXT } = require_symbols();
@@ -8867,9 +8867,9 @@ var require_non_element_parent_node = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/document-fragment.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/document-fragment.js
 var require_document_fragment = __commonJS({
-  "node_modules/linkedom/cjs/interface/document-fragment.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/document-fragment.js"(exports2) {
     "use strict";
     var { DOCUMENT_FRAGMENT_NODE } = require_constants();
     var { NonElementParentNode } = require_non_element_parent_node();
@@ -8882,9 +8882,9 @@ var require_document_fragment = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/document-type.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/document-type.js
 var require_document_type = __commonJS({
-  "node_modules/linkedom/cjs/interface/document-type.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/document-type.js"(exports2) {
     "use strict";
     var { DOCUMENT_TYPE_NODE } = require_constants();
     var { documentTypeAsJSON } = require_jsdon();
@@ -8923,9 +8923,9 @@ var require_document_type = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/mixin/inner-html.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/mixin/inner-html.js
 var require_inner_html = __commonJS({
-  "node_modules/linkedom/cjs/mixin/inner-html.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/mixin/inner-html.js"(exports2) {
     "use strict";
     var { ELEMENT_NODE, DOCUMENT_FRAGMENT_NODE } = require_constants();
     var { CUSTOM_ELEMENTS } = require_symbols();
@@ -8955,17 +8955,17 @@ var require_inner_html = __commonJS({
   }
 });
 
-// node_modules/uhyphen/cjs/index.js
+// D:/软件开发/gloss/node_modules/uhyphen/cjs/index.js
 var require_cjs = __commonJS({
-  "node_modules/uhyphen/cjs/index.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/uhyphen/cjs/index.js"(exports2, module2) {
     "use strict";
     module2.exports = (camel) => camel.replace(/(([A-Z0-9])([A-Z0-9][a-z]))|(([a-z0-9]+)([A-Z]))/g, "$2$5-$3$6").toLowerCase();
   }
 });
 
-// node_modules/linkedom/cjs/dom/string-map.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/dom/string-map.js
 var require_string_map = __commonJS({
-  "node_modules/linkedom/cjs/dom/string-map.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/dom/string-map.js"(exports2) {
     "use strict";
     var uhyphen = ((m) => (
       /* c8 ignore start */
@@ -9009,9 +9009,9 @@ var require_string_map = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/dom/token-list.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/dom/token-list.js
 var require_token_list = __commonJS({
-  "node_modules/linkedom/cjs/dom/token-list.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/dom/token-list.js"(exports2) {
     "use strict";
     var { OWNER_ELEMENT } = require_symbols();
     var { setAttribute } = require_attributes();
@@ -9109,9 +9109,9 @@ var require_token_list = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/css-style-declaration.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/css-style-declaration.js
 var require_css_style_declaration = __commonJS({
-  "node_modules/linkedom/cjs/interface/css-style-declaration.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/css-style-declaration.js"(exports2) {
     "use strict";
     var uhyphen = ((m) => (
       /* c8 ignore start */
@@ -9228,9 +9228,9 @@ var require_css_style_declaration = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/event.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/event.js
 var require_event = __commonJS({
-  "node_modules/linkedom/cjs/interface/event.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/event.js"(exports2) {
     "use strict";
     var BUBBLING_PHASE = 3;
     var AT_TARGET = 2;
@@ -9298,9 +9298,9 @@ var require_event = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/named-node-map.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/named-node-map.js
 var require_named_node_map = __commonJS({
-  "node_modules/linkedom/cjs/interface/named-node-map.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/named-node-map.js"(exports2) {
     "use strict";
     var NamedNodeMap = class extends Array {
       constructor(ownerElement) {
@@ -9338,9 +9338,9 @@ var require_named_node_map = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/shadow-root.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/shadow-root.js
 var require_shadow_root = __commonJS({
-  "node_modules/linkedom/cjs/interface/shadow-root.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/shadow-root.js"(exports2) {
     "use strict";
     var { DOCUMENT_FRAGMENT_NODE } = require_constants();
     var { getInnerHtml, setInnerHtml } = require_inner_html();
@@ -9361,9 +9361,9 @@ var require_shadow_root = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/element.js
 var require_element = __commonJS({
-  "node_modules/linkedom/cjs/interface/element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/element.js"(exports2) {
     "use strict";
     var {
       ATTRIBUTE_NODE,
@@ -9879,9 +9879,9 @@ var require_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/svg/element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/svg/element.js
 var require_element2 = __commonJS({
-  "node_modules/linkedom/cjs/svg/element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/svg/element.js"(exports2) {
     "use strict";
     var { Element } = require_element();
     var { String: String2 } = require_utils();
@@ -9932,9 +9932,9 @@ var require_element2 = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/facades.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/facades.js
 var require_facades = __commonJS({
-  "node_modules/linkedom/cjs/shared/facades.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/facades.js"(exports2) {
     "use strict";
     var { Attr: _Attr } = require_attr();
     var { CharacterData: _CharacterData } = require_character_data();
@@ -10035,9 +10035,9 @@ var require_facades = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/element.js
 var require_element3 = __commonJS({
-  "node_modules/linkedom/cjs/html/element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/element.js"(exports2) {
     "use strict";
     var { END, UPGRADE } = require_symbols();
     var { booleanAttribute, stringAttribute } = require_attributes();
@@ -10590,9 +10590,9 @@ var require_element3 = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/template-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/template-element.js
 var require_template_element = __commonJS({
-  "node_modules/linkedom/cjs/html/template-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/template-element.js"(exports2) {
     "use strict";
     var { CONTENT, PRIVATE } = require_symbols();
     var { registerHTMLClass } = require_register_html_class();
@@ -10617,9 +10617,9 @@ var require_template_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/html-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/html-element.js
 var require_html_element = __commonJS({
-  "node_modules/linkedom/cjs/html/html-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/html-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLHtmlElement = class extends HTMLElement {
@@ -10631,9 +10631,9 @@ var require_html_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/text-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/text-element.js
 var require_text_element = __commonJS({
-  "node_modules/linkedom/cjs/html/text-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/text-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var { toString } = HTMLElement.prototype;
@@ -10653,9 +10653,9 @@ var require_text_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/script-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/script-element.js
 var require_script_element = __commonJS({
-  "node_modules/linkedom/cjs/html/script-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/script-element.js"(exports2) {
     "use strict";
     var { booleanAttribute, stringAttribute } = require_attributes();
     var { registerHTMLClass } = require_register_html_class();
@@ -10725,9 +10725,9 @@ var require_script_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/frame-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/frame-element.js
 var require_frame_element = __commonJS({
-  "node_modules/linkedom/cjs/html/frame-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/frame-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLFrameElement = class extends HTMLElement {
@@ -10739,9 +10739,9 @@ var require_frame_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/i-frame-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/i-frame-element.js
 var require_i_frame_element = __commonJS({
-  "node_modules/linkedom/cjs/html/i-frame-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/i-frame-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { booleanAttribute, stringAttribute } = require_attributes();
@@ -10801,9 +10801,9 @@ var require_i_frame_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/object-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/object-element.js
 var require_object_element = __commonJS({
-  "node_modules/linkedom/cjs/html/object-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/object-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLObjectElement = class extends HTMLElement {
@@ -10815,9 +10815,9 @@ var require_object_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/head-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/head-element.js
 var require_head_element = __commonJS({
-  "node_modules/linkedom/cjs/html/head-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/head-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLHeadElement = class extends HTMLElement {
@@ -10829,9 +10829,9 @@ var require_head_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/body-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/body-element.js
 var require_body_element = __commonJS({
-  "node_modules/linkedom/cjs/html/body-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/body-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLBodyElement = class extends HTMLElement {
@@ -10843,7 +10843,7 @@ var require_body_element = __commonJS({
   }
 });
 
-// node_modules/cssomnom/dist/CSSStyleDeclaration-D6HTs6vj.js
+// D:/软件开发/gloss/node_modules/cssomnom/dist/CSSStyleDeclaration-D6HTs6vj.js
 function hideInternalFields(instance) {
   for (const key of Object.getOwnPropertyNames(instance)) if (key.startsWith("_")) Object.defineProperty(instance, key, { enumerable: false });
 }
@@ -13543,7 +13543,7 @@ function defineDescriptorProperties(proto, dashedProps, skip) {
 }
 var SUPPORTED_PROPERTIES, CUSTOM_IDENT_PROPERTIES, FONT_FACE_DESCRIPTORS, PAGE_ALLOWED_PROPERTIES, PAGE_DESCRIPTOR_PROPERTIES, POSITION_TRY_ALLOWED_PROPERTIES, COUNTER_STYLE_PROP_BY_DESCRIPTOR, FONT_FEATURE_VALUE_MAP_DEFS, FONT_FEATURE_VALUE_BLOCKS, MARGIN_RULE_NAMES, GENERIC_FONT_FAMILIES, FONT_VARIANT_LIGATURES_KEYWORDS, FONT_VARIANT_CAPS_KEYWORDS, FONT_VARIANT_NUMERIC_KEYWORDS, FONT_VARIANT_EAST_ASIAN_KEYWORDS, FONT_VARIANT_POSITION_KEYWORDS, FONT_VARIANT_EMOJI_KEYWORDS, FONT_VARIANT_ALTERNATES_FUNCTIONS, SYSTEM_FONT_KEYWORDS, FONT_STRETCH_KEYWORDS, FONT_SIZE_KEYWORDS, FLEX_BASIS_KEYWORDS, appliedCtors, DEG_TO_RAD, RAD_TO_DEG, ParseHooks, StyleSheetList, MediaList, CSSRuleList, RULE_CONSTANTS, CSSRule, CSSGroupingRule, SHORTHANDS_DATA, LOGICAL_MAPPING, PHYSICAL_TO_LOGICAL, LOGICAL_PROPERTY_INFO, NAMED_COLORS, LENGTH_UNITS, LENGTH_UNIT_TO_PX, CSS_WIDE_KEYWORDS$2, REPEAT_KEYWORDS, ATTACHMENT_KEYWORDS, BOX_KEYWORDS, CLIP_ONLY_BOX_KEYWORDS, COLOR_FUNCTIONS, IMAGE_FUNCTIONS, MATH_FUNCTIONS, POSITION_OR_SIZE_KEYWORDS, BORDER_WIDTH_KEYWORDS, BORDER_STYLE_KEYWORDS, expandBox, contractBox, expandTwoValue, contractTwoValue, BORDER_IMAGE_LONGHANDS, BORDER_ALL_LONGHANDS, expandBorderSide, contractBorderSide, FONT_VARIANT_LONGHANDS, FONT_LONGHANDS, FONT_PRIMARY_LONGHANDS, FONT_OTHER_VARIANTS, LIST_STYLE_LONGHANDS, FLEX_LONGHANDS, LINE_CLAMP_LONGHANDS, BORDER_RADIUS_PHYSICAL, logicalLonghands, physicalLonghands, ALL_SHORTHAND_LONGHANDS, SHORTHANDS, LONGHAND_TO_SHORTHAND, formatter, PSEUDO_CLASSES, PSEUDO_ELEMENTS, KNOWN_PSEUDO_ELEMENTS, KNOWN_FUNCTIONAL_PSEUDO_ELEMENTS, ComponentValueCursor, LEGACY_PSEUDO_CLASS_ALIASES, SelectorParser, logicalShorthandsEntries, propertyToGroup, genericShorthands, genericShorthandsEntries, BOX_SHORTHAND_NAMES, BOX_SHORTHAND_ENTRIES, BORDER_PHYSICAL_SIDE_LONGHANDS, BORDER_IMAGE_LONGHAND_NAMES, ORDERED_SHORTHAND_COMBINERS, CSS_WIDE_AND_DEFAULT, NTH_PSEUDO_CLASSES, AbstractTokenizer, Tokenizer, CSSStyleProperties, StyleSheet, CSSStyleSheet, CSSStyleRule, cssomClasses, INTERNAL_RULE_TOKEN, CSSConditionRule, CSSMediaRule, CSSCustomMediaRule, CSSSupportsRule, CONTAINER_KEYWORDS, CSSContainerRule, CSSLayerBlockRule, CSSLayerStatementRule, CSSStartingStyleRule, CSSScopeRule, CSSViewTransitionRule, DISALLOWED_KEYFRAME_NAMES, CSSKeyframesRule, CSSKeyframeRule, CSSNestedDeclarations, CSSFontFaceRule, CSSMarginRule, CSSImportRule, CSSNamespaceRule, VALID_PAGE_PSEUDOS, CSSPageRule, CSSPropertyRule, AT_RULE_TYPE_MAP, CSSAtRule, CSSCounterStyleRule, CSSFontFeatureValuesMap, CSSFontFeatureValuesRule, CSSPositionTryRule, ArrayTokenStream, ArrayComponentValueStream, LazyComponentValueStream, CSS_WIDE_KEYWORDS$1, KEYFRAMES_DISALLOWED_NAMES, Parser, parseSelectorAST, CSS_WIDE_KEYWORDS, LOGICAL_SHORTHANDS, proxyToTarget, CSSStyleDeclaration, CSSKeyframeStyleDeclaration, CSSFontFaceDescriptors, PAGE_DESCRIPTORS_INTERNAL, CSSPageDescriptors, CSSPositionTryDescriptors, CSSMarginDescriptors;
 var init_CSSStyleDeclaration_D6HTs6vj = __esm({
-  "node_modules/cssomnom/dist/CSSStyleDeclaration-D6HTs6vj.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/cssomnom/dist/CSSStyleDeclaration-D6HTs6vj.js"() {
     SUPPORTED_PROPERTIES = /* @__PURE__ */ new Set("-webkit-align-content,-webkit-align-items,-webkit-align-self,-webkit-animation,-webkit-animation-delay,-webkit-animation-direction,-webkit-animation-duration,-webkit-animation-fill-mode,-webkit-animation-iteration-count,-webkit-animation-name,-webkit-animation-play-state,-webkit-animation-timing-function,-webkit-appearance,-webkit-backface-visibility,-webkit-background-clip,-webkit-background-origin,-webkit-background-size,-webkit-border-bottom-left-radius,-webkit-border-bottom-right-radius,-webkit-border-radius,-webkit-border-top-left-radius,-webkit-border-top-right-radius,-webkit-box-align,-webkit-box-flex,-webkit-box-ordinal-group,-webkit-box-orient,-webkit-box-pack,-webkit-box-shadow,-webkit-box-sizing,-webkit-filter,-webkit-flex,-webkit-flex-basis,-webkit-flex-direction,-webkit-flex-flow,-webkit-flex-grow,-webkit-flex-shrink,-webkit-flex-wrap,-webkit-justify-content,-webkit-line-clamp,-webkit-mask,-webkit-mask-box-image,-webkit-mask-box-image-outset,-webkit-mask-box-image-repeat,-webkit-mask-box-image-slice,-webkit-mask-box-image-source,-webkit-mask-box-image-width,-webkit-mask-clip,-webkit-mask-composite,-webkit-mask-image,-webkit-mask-origin,-webkit-mask-position,-webkit-mask-repeat,-webkit-mask-size,-webkit-order,-webkit-perspective,-webkit-perspective-origin,-webkit-text-fill-color,-webkit-text-size-adjust,-webkit-text-stroke,-webkit-text-stroke-color,-webkit-text-stroke-width,-webkit-transform,-webkit-transform-origin,-webkit-transform-style,-webkit-transition,-webkit-transition-delay,-webkit-transition-duration,-webkit-transition-property,-webkit-transition-timing-function,-webkit-user-select,accent-color,align-content,align-items,align-self,alignment-baseline,all,anchor-name,anchor-scope,animation,animation-composition,animation-delay,animation-delay-end,animation-delay-start,animation-direction,animation-duration,animation-fill-mode,animation-iteration-count,animation-name,animation-play-state,animation-range,animation-range-center,animation-range-end,animation-range-start,animation-timeline,animation-timing-function,animation-trigger,appearance,aspect-ratio,backdrop-filter,backface-visibility,background,background-attachment,background-blend-mode,background-clip,background-color,background-image,background-origin,background-position,background-position-block,background-position-inline,background-position-x,background-position-y,background-repeat,background-repeat-block,background-repeat-inline,background-repeat-x,background-repeat-y,background-size,background-tbd,baseline-shift,baseline-source,block-ellipsis,block-size,block-step,block-step-align,block-step-insert,block-step-round,block-step-size,bookmark-label,bookmark-level,bookmark-state,border,border-block,border-block-clip,border-block-color,border-block-end,border-block-end-clip,border-block-end-color,border-block-end-radius,border-block-end-style,border-block-end-width,border-block-start,border-block-start-clip,border-block-start-color,border-block-start-radius,border-block-start-style,border-block-start-width,border-block-style,border-block-width,border-bottom,border-bottom-clip,border-bottom-color,border-bottom-left-radius,border-bottom-radius,border-bottom-right-radius,border-bottom-style,border-bottom-width,border-boundary,border-clip,border-collapse,border-color,border-end-end-radius,border-end-start-radius,border-image,border-image-outset,border-image-repeat,border-image-slice,border-image-source,border-image-width,border-inline,border-inline-clip,border-inline-color,border-inline-end,border-inline-end-clip,border-inline-end-color,border-inline-end-radius,border-inline-end-style,border-inline-end-width,border-inline-start,border-inline-start-clip,border-inline-start-color,border-inline-start-radius,border-inline-start-style,border-inline-start-width,border-inline-style,border-inline-width,border-left,border-left-clip,border-left-color,border-left-radius,border-left-style,border-left-width,border-limit,border-radius,border-right,border-right-clip,border-right-color,border-right-radius,border-right-style,border-right-width,border-shape,border-spacing,border-start-end-radius,border-start-start-radius,border-style,border-top,border-top-clip,border-top-color,border-top-left-radius,border-top-radius,border-top-right-radius,border-top-style,border-top-width,border-width,bottom,box-decoration-break,box-shadow,box-shadow-blur,box-shadow-color,box-shadow-offset,box-shadow-position,box-shadow-spread,box-sizing,box-snap,break-after,break-before,break-inside,caption-side,caret,caret-animation,caret-color,caret-shape,clear,clip,clip-path,clip-rule,color,color-adjust,color-interpolation,color-interpolation-filters,color-scheme,column-count,column-fill,column-gap,column-height,column-rule,column-rule-break,column-rule-color,column-rule-inset,column-rule-inset-cap,column-rule-inset-cap-end,column-rule-inset-cap-start,column-rule-inset-end,column-rule-inset-junction,column-rule-inset-junction-end,column-rule-inset-junction-start,column-rule-inset-start,column-rule-style,column-rule-visibility-items,column-rule-width,column-span,column-width,column-wrap,columns,contain,contain-intrinsic-block-size,contain-intrinsic-height,contain-intrinsic-inline-size,contain-intrinsic-size,contain-intrinsic-width,container,container-name,container-type,content,content-visibility,continue,copy-into,corner,corner-block-end,corner-block-end-shape,corner-block-start,corner-block-start-shape,corner-bottom,corner-bottom-left,corner-bottom-left-shape,corner-bottom-right,corner-bottom-right-shape,corner-bottom-shape,corner-end-end,corner-end-end-shape,corner-end-start,corner-end-start-shape,corner-inline-end,corner-inline-end-shape,corner-inline-start,corner-inline-start-shape,corner-left,corner-left-shape,corner-right,corner-right-shape,corner-shape,corner-start-end,corner-start-end-shape,corner-start-start,corner-start-start-shape,corner-top,corner-top-left,corner-top-left-shape,corner-top-right,corner-top-right-shape,corner-top-shape,counter-increment,counter-reset,counter-set,cue,cue-after,cue-before,cursor,cx,cy,d,direction,display,dominant-baseline,dynamic-range-limit,empty-cells,event-trigger,event-trigger-name,event-trigger-source,field-sizing,fill,fill-break,fill-color,fill-image,fill-opacity,fill-origin,fill-position,fill-repeat,fill-rule,fill-size,filter,fit-tolerance,flex,flex-basis,flex-direction,flex-flow,flex-grow,flex-line-count,flex-shrink,flex-wrap,float,float-defer,float-offset,float-reference,flood-color,flood-opacity,flow-from,flow-into,font,font-family,font-feature-settings,font-kerning,font-language-override,font-optical-sizing,font-palette,font-presentation,font-size,font-size-adjust,font-stretch,font-style,font-synthesis,font-synthesis-position,font-synthesis-small-caps,font-synthesis-style,font-synthesis-weight,font-variant,font-variant-alternates,font-variant-caps,font-variant-east-asian,font-variant-emoji,font-variant-ligatures,font-variant-numeric,font-variant-position,font-variation-settings,font-weight,font-width,footnote-display,footnote-policy,forced-color-adjust,frame-sizing,gap,glyph-orientation-vertical,grid,grid-area,grid-auto-columns,grid-auto-flow,grid-auto-rows,grid-column,grid-column-end,grid-column-gap,grid-column-start,grid-gap,grid-row,grid-row-end,grid-row-gap,grid-row-start,grid-template,grid-template-areas,grid-template-columns,grid-template-rows,hanging-punctuation,height,hyphenate-character,hyphenate-limit-chars,hyphenate-limit-last,hyphenate-limit-lines,hyphenate-limit-zone,hyphens,image-animation,image-orientation,image-rendering,image-resolution,initial-letter,initial-letter-align,initial-letter-wrap,inline-size,inline-sizing,input-security,inset,inset-block,inset-block-end,inset-block-start,inset-inline,inset-inline-end,inset-inline-start,interactivity,interest-delay,interest-delay-end,interest-delay-start,interpolate-size,isolation,justify-content,justify-items,justify-self,left,letter-spacing,lighting-color,line-break,line-clamp,line-fit-edge,line-grid,line-height,line-height-step,line-padding,line-snap,link-parameters,list-style,list-style-image,list-style-position,list-style-type,margin,margin-block,margin-block-end,margin-block-start,margin-bottom,margin-break,margin-inline,margin-inline-end,margin-inline-start,margin-left,margin-right,margin-top,margin-trim,marker,marker-end,marker-mid,marker-side,marker-start,mask,mask-border,mask-border-mode,mask-border-outset,mask-border-repeat,mask-border-slice,mask-border-source,mask-border-width,mask-clip,mask-composite,mask-image,mask-mode,mask-origin,mask-position,mask-repeat,mask-size,mask-type,math-depth,math-shift,math-style,max-block-size,max-height,max-inline-size,max-lines,max-size,max-width,min-block-size,min-height,min-inline-size,min-intrinsic-sizing,min-size,min-width,mix-blend-mode,nav-down,nav-left,nav-right,nav-up,object-fit,object-position,object-view-box,offset,offset-anchor,offset-distance,offset-path,offset-position,offset-rotate,opacity,order,orphans,outline,outline-color,outline-offset,outline-style,outline-width,overflow,overflow-anchor,overflow-block,overflow-clip-margin,overflow-clip-margin-block,overflow-clip-margin-block-end,overflow-clip-margin-block-start,overflow-clip-margin-bottom,overflow-clip-margin-inline,overflow-clip-margin-inline-end,overflow-clip-margin-inline-start,overflow-clip-margin-left,overflow-clip-margin-right,overflow-clip-margin-top,overflow-inline,overflow-wrap,overflow-x,overflow-y,overlay,overscroll-behavior,overscroll-behavior-block,overscroll-behavior-inline,overscroll-behavior-x,overscroll-behavior-y,padding,padding-block,padding-block-end,padding-block-start,padding-bottom,padding-inline,padding-inline-end,padding-inline-start,padding-left,padding-right,padding-top,page,page-break-after,page-break-before,page-break-inside,paint-order,path-length,pause,pause-after,pause-before,perspective,perspective-origin,place-content,place-items,place-self,pointer-events,pointer-timeline,pointer-timeline-axis,pointer-timeline-name,position,position-anchor,position-area,position-try,position-try-fallbacks,position-try-order,position-visibility,print-color-adjust,quotes,r,reading-flow,reading-order,region-fragment,resize,rest,rest-after,rest-before,right,rotate,row-gap,row-rule,row-rule-break,row-rule-color,row-rule-inset,row-rule-inset-cap,row-rule-inset-cap-end,row-rule-inset-cap-start,row-rule-inset-end,row-rule-inset-junction,row-rule-inset-junction-end,row-rule-inset-junction-start,row-rule-inset-start,row-rule-style,row-rule-visibility-items,row-rule-width,ruby-align,ruby-merge,ruby-overhang,ruby-position,rule,rule-break,rule-color,rule-inset,rule-inset-cap,rule-inset-end,rule-inset-junction,rule-inset-start,rule-overlap,rule-style,rule-visibility-items,rule-width,rx,ry,scale,scroll-axis-lock,scroll-behavior,scroll-initial-target,scroll-margin,scroll-margin-block,scroll-margin-block-end,scroll-margin-block-start,scroll-margin-bottom,scroll-margin-inline,scroll-margin-inline-end,scroll-margin-inline-start,scroll-margin-left,scroll-margin-right,scroll-margin-top,scroll-marker-group,scroll-padding,scroll-padding-block,scroll-padding-block-end,scroll-padding-block-start,scroll-padding-bottom,scroll-padding-inline,scroll-padding-inline-end,scroll-padding-inline-start,scroll-padding-left,scroll-padding-right,scroll-padding-top,scroll-snap-align,scroll-snap-stop,scroll-snap-type,scroll-target-group,scroll-timeline,scroll-timeline-axis,scroll-timeline-name,scrollbar-color,scrollbar-gutter,scrollbar-width,shape-image-threshold,shape-inside,shape-margin,shape-outside,shape-padding,shape-rendering,size,slider-orientation,spatial-navigation-action,spatial-navigation-contain,spatial-navigation-function,speak,speak-as,stop-color,stop-opacity,string-set,stroke,stroke-align,stroke-alignment,stroke-break,stroke-color,stroke-dash-corner,stroke-dash-justify,stroke-dashadjust,stroke-dasharray,stroke-dashcorner,stroke-dashoffset,stroke-image,stroke-linecap,stroke-linejoin,stroke-miterlimit,stroke-opacity,stroke-origin,stroke-position,stroke-repeat,stroke-size,stroke-width,tab-size,table-layout,text-align,text-align-all,text-align-last,text-anchor,text-autospace,text-box,text-box-edge,text-box-trim,text-combine-upright,text-decoration,text-decoration-color,text-decoration-inset,text-decoration-line,text-decoration-skip,text-decoration-skip-box,text-decoration-skip-ink,text-decoration-skip-self,text-decoration-skip-spaces,text-decoration-style,text-decoration-thickness,text-emphasis,text-emphasis-color,text-emphasis-position,text-emphasis-skip,text-emphasis-style,text-fit,text-group-align,text-indent,text-justify,text-orientation,text-overflow,text-rendering,text-shadow,text-size-adjust,text-spacing,text-spacing-trim,text-transform,text-underline-offset,text-underline-position,text-wrap,text-wrap-mode,text-wrap-style,timeline-scope,timeline-trigger,timeline-trigger-activation-range,timeline-trigger-activation-range-end,timeline-trigger-activation-range-start,timeline-trigger-active-range,timeline-trigger-active-range-end,timeline-trigger-active-range-start,timeline-trigger-name,timeline-trigger-range,timeline-trigger-source,top,touch-action,transform,transform-box,transform-origin,transform-style,transition,transition-behavior,transition-delay,transition-duration,transition-property,transition-timing-function,translate,trigger-scope,unicode-bidi,user-select,vector-effect,vertical-align,view-timeline,view-timeline-axis,view-timeline-inset,view-timeline-name,view-transition-class,view-transition-group,view-transition-name,view-transition-scope,visibility,voice-balance,voice-duration,voice-family,voice-pitch,voice-range,voice-rate,voice-stress,voice-volume,white-space,white-space-collapse,white-space-trim,widows,width,will-change,window-drag,word-break,word-space-transform,word-spacing,word-wrap,wrap-after,wrap-before,wrap-flow,wrap-inside,wrap-through,writing-mode,x,y,z-index,zoom".split(","));
     CUSTOM_IDENT_PROPERTIES = /* @__PURE__ */ new Set("-webkit-animation,-webkit-animation-name,-webkit-transition,-webkit-transition-property,animation,animation-name,color-scheme,container,container-name,copy-into,counter-increment,counter-reset,counter-set,flow-from,flow-into,font,font-family,grid,grid-area,grid-column,grid-column-end,grid-column-start,grid-row,grid-row-end,grid-row-start,grid-template,grid-template-columns,grid-template-rows,list-style,list-style-type,page,string-set,transition,transition-property,view-transition-class,view-transition-group,view-transition-name,will-change".split(","));
     FONT_FACE_DESCRIPTORS = /* @__PURE__ */ new Set("ascent-override,descent-override,font-display,font-family,font-feature-settings,font-language-override,font-named-instance,font-size,font-stretch,font-style,font-variant,font-variation-settings,font-weight,font-width,line-gap-override,size-adjust,src,subscript-position-override,subscript-size-override,superscript-position-override,superscript-size-override,unicode-range".split(","));
@@ -19954,7 +19954,7 @@ ${indentedBody}
   }
 });
 
-// node_modules/cssomnom/dist/parse.js
+// D:/软件开发/gloss/node_modules/cssomnom/dist/parse.js
 var parse_exports = {};
 __export(parse_exports, {
   CSSConditionRule: () => CSSConditionRule,
@@ -19997,14 +19997,14 @@ __export(parse_exports, {
   parse: () => parse3
 });
 var init_parse3 = __esm({
-  "node_modules/cssomnom/dist/parse.js"() {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/cssomnom/dist/parse.js"() {
     init_CSSStyleDeclaration_D6HTs6vj();
   }
 });
 
-// node_modules/linkedom/cjs/html/style-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/style-element.js
 var require_style_element = __commonJS({
-  "node_modules/linkedom/cjs/html/style-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/style-element.js"(exports2) {
     "use strict";
     var { parse: parse4 } = (init_parse3(), __toCommonJS(parse_exports));
     var { registerHTMLClass } = require_register_html_class();
@@ -20050,9 +20050,9 @@ var require_style_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/time-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/time-element.js
 var require_time_element = __commonJS({
-  "node_modules/linkedom/cjs/html/time-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/time-element.js"(exports2) {
     "use strict";
     var { stringAttribute } = require_attributes();
     var { registerHTMLClass } = require_register_html_class();
@@ -20076,9 +20076,9 @@ var require_time_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/field-set-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/field-set-element.js
 var require_field_set_element = __commonJS({
-  "node_modules/linkedom/cjs/html/field-set-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/field-set-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLFieldSetElement = class extends HTMLElement {
@@ -20090,9 +20090,9 @@ var require_field_set_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/embed-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/embed-element.js
 var require_embed_element = __commonJS({
-  "node_modules/linkedom/cjs/html/embed-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/embed-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLEmbedElement = class extends HTMLElement {
@@ -20104,9 +20104,9 @@ var require_embed_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/hr-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/hr-element.js
 var require_hr_element = __commonJS({
-  "node_modules/linkedom/cjs/html/hr-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/hr-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLHRElement = class extends HTMLElement {
@@ -20118,9 +20118,9 @@ var require_hr_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/progress-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/progress-element.js
 var require_progress_element = __commonJS({
-  "node_modules/linkedom/cjs/html/progress-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/progress-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLProgressElement = class extends HTMLElement {
@@ -20132,9 +20132,9 @@ var require_progress_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/paragraph-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/paragraph-element.js
 var require_paragraph_element = __commonJS({
-  "node_modules/linkedom/cjs/html/paragraph-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/paragraph-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLParagraphElement = class extends HTMLElement {
@@ -20146,9 +20146,9 @@ var require_paragraph_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/table-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/table-element.js
 var require_table_element = __commonJS({
-  "node_modules/linkedom/cjs/html/table-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/table-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLTableElement = class extends HTMLElement {
@@ -20160,9 +20160,9 @@ var require_table_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/frame-set-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/frame-set-element.js
 var require_frame_set_element = __commonJS({
-  "node_modules/linkedom/cjs/html/frame-set-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/frame-set-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLFrameSetElement = class extends HTMLElement {
@@ -20174,9 +20174,9 @@ var require_frame_set_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/li-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/li-element.js
 var require_li_element = __commonJS({
-  "node_modules/linkedom/cjs/html/li-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/li-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLLIElement = class extends HTMLElement {
@@ -20188,9 +20188,9 @@ var require_li_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/base-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/base-element.js
 var require_base_element = __commonJS({
-  "node_modules/linkedom/cjs/html/base-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/base-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLBaseElement = class extends HTMLElement {
@@ -20202,9 +20202,9 @@ var require_base_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/data-list-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/data-list-element.js
 var require_data_list_element = __commonJS({
-  "node_modules/linkedom/cjs/html/data-list-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/data-list-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLDataListElement = class extends HTMLElement {
@@ -20216,9 +20216,9 @@ var require_data_list_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/input-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/input-element.js
 var require_input_element = __commonJS({
-  "node_modules/linkedom/cjs/html/input-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/input-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { booleanAttribute, stringAttribute } = require_attributes();
@@ -20272,9 +20272,9 @@ var require_input_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/param-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/param-element.js
 var require_param_element = __commonJS({
-  "node_modules/linkedom/cjs/html/param-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/param-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLParamElement = class extends HTMLElement {
@@ -20286,9 +20286,9 @@ var require_param_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/media-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/media-element.js
 var require_media_element = __commonJS({
-  "node_modules/linkedom/cjs/html/media-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/media-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLMediaElement = class extends HTMLElement {
@@ -20300,9 +20300,9 @@ var require_media_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/audio-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/audio-element.js
 var require_audio_element = __commonJS({
-  "node_modules/linkedom/cjs/html/audio-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/audio-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLAudioElement = class extends HTMLElement {
@@ -20314,9 +20314,9 @@ var require_audio_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/heading-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/heading-element.js
 var require_heading_element = __commonJS({
-  "node_modules/linkedom/cjs/html/heading-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/heading-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { HTMLElement } = require_element3();
@@ -20331,9 +20331,9 @@ var require_heading_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/directory-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/directory-element.js
 var require_directory_element = __commonJS({
-  "node_modules/linkedom/cjs/html/directory-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/directory-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLDirectoryElement = class extends HTMLElement {
@@ -20345,9 +20345,9 @@ var require_directory_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/quote-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/quote-element.js
 var require_quote_element = __commonJS({
-  "node_modules/linkedom/cjs/html/quote-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/quote-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLQuoteElement = class extends HTMLElement {
@@ -20359,9 +20359,9 @@ var require_quote_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/commonjs/canvas-shim.cjs
+// D:/软件开发/gloss/node_modules/linkedom/commonjs/canvas-shim.cjs
 var require_canvas_shim = __commonJS({
-  "node_modules/linkedom/commonjs/canvas-shim.cjs"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/commonjs/canvas-shim.cjs"(exports2, module2) {
     var Canvas = class {
       constructor(width, height) {
         this.width = width;
@@ -20380,9 +20380,9 @@ var require_canvas_shim = __commonJS({
   }
 });
 
-// node_modules/linkedom/commonjs/canvas.cjs
+// D:/软件开发/gloss/node_modules/linkedom/commonjs/canvas.cjs
 var require_canvas = __commonJS({
-  "node_modules/linkedom/commonjs/canvas.cjs"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/commonjs/canvas.cjs"(exports2, module2) {
     try {
       module2.exports = require("canvas");
     } catch (fallback) {
@@ -20391,9 +20391,9 @@ var require_canvas = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/canvas-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/canvas-element.js
 var require_canvas_element = __commonJS({
-  "node_modules/linkedom/cjs/html/canvas-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/canvas-element.js"(exports2) {
     "use strict";
     var { IMAGE } = require_symbols();
     var { registerHTMLClass } = require_register_html_class();
@@ -20433,9 +20433,9 @@ var require_canvas_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/legend-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/legend-element.js
 var require_legend_element = __commonJS({
-  "node_modules/linkedom/cjs/html/legend-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/legend-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLLegendElement = class extends HTMLElement {
@@ -20447,9 +20447,9 @@ var require_legend_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/option-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/option-element.js
 var require_option_element = __commonJS({
-  "node_modules/linkedom/cjs/html/option-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/option-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var { booleanAttribute, stringAttribute } = require_attributes();
@@ -20482,9 +20482,9 @@ var require_option_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/span-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/span-element.js
 var require_span_element = __commonJS({
-  "node_modules/linkedom/cjs/html/span-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/span-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLSpanElement = class extends HTMLElement {
@@ -20496,9 +20496,9 @@ var require_span_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/meter-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/meter-element.js
 var require_meter_element = __commonJS({
-  "node_modules/linkedom/cjs/html/meter-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/meter-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLMeterElement = class extends HTMLElement {
@@ -20510,9 +20510,9 @@ var require_meter_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/video-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/video-element.js
 var require_video_element = __commonJS({
-  "node_modules/linkedom/cjs/html/video-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/video-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLVideoElement = class extends HTMLElement {
@@ -20524,9 +20524,9 @@ var require_video_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/table-cell-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/table-cell-element.js
 var require_table_cell_element = __commonJS({
-  "node_modules/linkedom/cjs/html/table-cell-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/table-cell-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLTableCellElement = class extends HTMLElement {
@@ -20538,9 +20538,9 @@ var require_table_cell_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/title-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/title-element.js
 var require_title_element = __commonJS({
-  "node_modules/linkedom/cjs/html/title-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/title-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { TextElement } = require_text_element();
@@ -20555,9 +20555,9 @@ var require_title_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/output-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/output-element.js
 var require_output_element = __commonJS({
-  "node_modules/linkedom/cjs/html/output-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/output-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLOutputElement = class extends HTMLElement {
@@ -20569,9 +20569,9 @@ var require_output_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/table-row-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/table-row-element.js
 var require_table_row_element = __commonJS({
-  "node_modules/linkedom/cjs/html/table-row-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/table-row-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLTableRowElement = class extends HTMLElement {
@@ -20583,9 +20583,9 @@ var require_table_row_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/data-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/data-element.js
 var require_data_element = __commonJS({
-  "node_modules/linkedom/cjs/html/data-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/data-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLDataElement = class extends HTMLElement {
@@ -20597,9 +20597,9 @@ var require_data_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/menu-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/menu-element.js
 var require_menu_element = __commonJS({
-  "node_modules/linkedom/cjs/html/menu-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/menu-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLMenuElement = class extends HTMLElement {
@@ -20611,9 +20611,9 @@ var require_menu_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/select-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/select-element.js
 var require_select_element = __commonJS({
-  "node_modules/linkedom/cjs/html/select-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/select-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { booleanAttribute } = require_attributes();
@@ -20659,9 +20659,9 @@ var require_select_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/br-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/br-element.js
 var require_br_element = __commonJS({
-  "node_modules/linkedom/cjs/html/br-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/br-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLBRElement = class extends HTMLElement {
@@ -20673,9 +20673,9 @@ var require_br_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/button-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/button-element.js
 var require_button_element = __commonJS({
-  "node_modules/linkedom/cjs/html/button-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/button-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { booleanAttribute } = require_attributes();
@@ -20711,9 +20711,9 @@ var require_button_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/map-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/map-element.js
 var require_map_element = __commonJS({
-  "node_modules/linkedom/cjs/html/map-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/map-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLMapElement = class extends HTMLElement {
@@ -20725,9 +20725,9 @@ var require_map_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/opt-group-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/opt-group-element.js
 var require_opt_group_element = __commonJS({
-  "node_modules/linkedom/cjs/html/opt-group-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/opt-group-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLOptGroupElement = class extends HTMLElement {
@@ -20739,9 +20739,9 @@ var require_opt_group_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/d-list-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/d-list-element.js
 var require_d_list_element = __commonJS({
-  "node_modules/linkedom/cjs/html/d-list-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/d-list-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLDListElement = class extends HTMLElement {
@@ -20753,9 +20753,9 @@ var require_d_list_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/text-area-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/text-area-element.js
 var require_text_area_element = __commonJS({
-  "node_modules/linkedom/cjs/html/text-area-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/text-area-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { booleanAttribute } = require_attributes();
@@ -20803,9 +20803,9 @@ var require_text_area_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/font-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/font-element.js
 var require_font_element = __commonJS({
-  "node_modules/linkedom/cjs/html/font-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/font-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLFontElement = class extends HTMLElement {
@@ -20817,9 +20817,9 @@ var require_font_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/div-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/div-element.js
 var require_div_element = __commonJS({
-  "node_modules/linkedom/cjs/html/div-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/div-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLDivElement = class extends HTMLElement {
@@ -20831,9 +20831,9 @@ var require_div_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/link-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/link-element.js
 var require_link_element = __commonJS({
-  "node_modules/linkedom/cjs/html/link-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/link-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { booleanAttribute, stringAttribute } = require_attributes();
@@ -20888,9 +20888,9 @@ var require_link_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/slot-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/slot-element.js
 var require_slot_element = __commonJS({
-  "node_modules/linkedom/cjs/html/slot-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/slot-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var { registerHTMLClass } = require_register_html_class();
@@ -20941,9 +20941,9 @@ var require_slot_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/form-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/form-element.js
 var require_form_element = __commonJS({
-  "node_modules/linkedom/cjs/html/form-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/form-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLFormElement = class extends HTMLElement {
@@ -20955,9 +20955,9 @@ var require_form_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/image-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/image-element.js
 var require_image_element = __commonJS({
-  "node_modules/linkedom/cjs/html/image-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/image-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { numericAttribute, stringAttribute } = require_attributes();
@@ -21017,9 +21017,9 @@ var require_image_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/pre-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/pre-element.js
 var require_pre_element = __commonJS({
-  "node_modules/linkedom/cjs/html/pre-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/pre-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLPreElement = class extends HTMLElement {
@@ -21031,9 +21031,9 @@ var require_pre_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/u-list-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/u-list-element.js
 var require_u_list_element = __commonJS({
-  "node_modules/linkedom/cjs/html/u-list-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/u-list-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLUListElement = class extends HTMLElement {
@@ -21045,9 +21045,9 @@ var require_u_list_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/meta-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/meta-element.js
 var require_meta_element = __commonJS({
-  "node_modules/linkedom/cjs/html/meta-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/meta-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var { registerHTMLClass } = require_register_html_class();
@@ -21095,9 +21095,9 @@ var require_meta_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/picture-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/picture-element.js
 var require_picture_element = __commonJS({
-  "node_modules/linkedom/cjs/html/picture-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/picture-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLPictureElement = class extends HTMLElement {
@@ -21109,9 +21109,9 @@ var require_picture_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/area-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/area-element.js
 var require_area_element = __commonJS({
-  "node_modules/linkedom/cjs/html/area-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/area-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLAreaElement = class extends HTMLElement {
@@ -21123,9 +21123,9 @@ var require_area_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/o-list-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/o-list-element.js
 var require_o_list_element = __commonJS({
-  "node_modules/linkedom/cjs/html/o-list-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/o-list-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLOListElement = class extends HTMLElement {
@@ -21137,9 +21137,9 @@ var require_o_list_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/table-caption-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/table-caption-element.js
 var require_table_caption_element = __commonJS({
-  "node_modules/linkedom/cjs/html/table-caption-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/table-caption-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLTableCaptionElement = class extends HTMLElement {
@@ -21151,9 +21151,9 @@ var require_table_caption_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/anchor-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/anchor-element.js
 var require_anchor_element = __commonJS({
-  "node_modules/linkedom/cjs/html/anchor-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/anchor-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { stringAttribute } = require_attributes();
@@ -21202,9 +21202,9 @@ var require_anchor_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/label-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/label-element.js
 var require_label_element = __commonJS({
-  "node_modules/linkedom/cjs/html/label-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/label-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLLabelElement = class extends HTMLElement {
@@ -21216,9 +21216,9 @@ var require_label_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/unknown-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/unknown-element.js
 var require_unknown_element = __commonJS({
-  "node_modules/linkedom/cjs/html/unknown-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/unknown-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLUnknownElement = class extends HTMLElement {
@@ -21230,9 +21230,9 @@ var require_unknown_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/mod-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/mod-element.js
 var require_mod_element = __commonJS({
-  "node_modules/linkedom/cjs/html/mod-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/mod-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLModElement = class extends HTMLElement {
@@ -21244,9 +21244,9 @@ var require_mod_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/details-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/details-element.js
 var require_details_element = __commonJS({
-  "node_modules/linkedom/cjs/html/details-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/details-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLDetailsElement = class extends HTMLElement {
@@ -21258,9 +21258,9 @@ var require_details_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/source-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/source-element.js
 var require_source_element = __commonJS({
-  "node_modules/linkedom/cjs/html/source-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/source-element.js"(exports2) {
     "use strict";
     var { registerHTMLClass } = require_register_html_class();
     var { stringAttribute } = require_attributes();
@@ -21302,9 +21302,9 @@ var require_source_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/track-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/track-element.js
 var require_track_element = __commonJS({
-  "node_modules/linkedom/cjs/html/track-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/track-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLTrackElement = class extends HTMLElement {
@@ -21316,9 +21316,9 @@ var require_track_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/marquee-element.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/marquee-element.js
 var require_marquee_element = __commonJS({
-  "node_modules/linkedom/cjs/html/marquee-element.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/marquee-element.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var HTMLMarqueeElement = class extends HTMLElement {
@@ -21330,9 +21330,9 @@ var require_marquee_element = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/html-classes.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/html-classes.js
 var require_html_classes = __commonJS({
-  "node_modules/linkedom/cjs/shared/html-classes.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/html-classes.js"(exports2) {
     "use strict";
     var { HTMLElement } = require_element3();
     var { HTMLTemplateElement } = require_template_element();
@@ -21544,9 +21544,9 @@ var require_html_classes = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/mime.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/mime.js
 var require_mime = __commonJS({
-  "node_modules/linkedom/cjs/shared/mime.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/mime.js"(exports2) {
     "use strict";
     var voidElements2 = { test: () => true };
     var Mime = {
@@ -21580,9 +21580,9 @@ var require_mime = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/custom-event.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/custom-event.js
 var require_custom_event = __commonJS({
-  "node_modules/linkedom/cjs/interface/custom-event.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/custom-event.js"(exports2) {
     "use strict";
     var { Event } = require_event();
     var CustomEvent = class extends Event {
@@ -21595,9 +21595,9 @@ var require_custom_event = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/input-event.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/input-event.js
 var require_input_event = __commonJS({
-  "node_modules/linkedom/cjs/interface/input-event.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/input-event.js"(exports2) {
     "use strict";
     var { Event } = require_event();
     var InputEvent = class extends Event {
@@ -21614,9 +21614,9 @@ var require_input_event = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/image.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/image.js
 var require_image = __commonJS({
-  "node_modules/linkedom/cjs/interface/image.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/image.js"(exports2) {
     "use strict";
     var { HTMLImageElement } = require_image_element();
     var ImageClass = (ownerDocument) => (
@@ -21643,9 +21643,9 @@ var require_image = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/range.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/range.js
 var require_range = __commonJS({
-  "node_modules/linkedom/cjs/interface/range.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/range.js"(exports2) {
     "use strict";
     var { END, NEXT, PREV, START } = require_symbols();
     var { SVGElement } = require_element2();
@@ -21754,9 +21754,9 @@ var require_range = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/tree-walker.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/tree-walker.js
 var require_tree_walker = __commonJS({
-  "node_modules/linkedom/cjs/interface/tree-walker.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/tree-walker.js"(exports2) {
     "use strict";
     var {
       DOCUMENT_NODE,
@@ -21813,9 +21813,9 @@ var require_tree_walker = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/document.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/document.js
 var require_document = __commonJS({
-  "node_modules/linkedom/cjs/interface/document.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/document.js"(exports2) {
     "use strict";
     var { DOCUMENT_NODE, DOCUMENT_FRAGMENT_NODE, DOCUMENT_TYPE_NODE, ELEMENT_NODE, SVG_NAMESPACE } = require_constants();
     var {
@@ -22099,9 +22099,9 @@ var require_document = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/html/document.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/html/document.js
 var require_document2 = __commonJS({
-  "node_modules/linkedom/cjs/html/document.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/html/document.js"(exports2) {
     "use strict";
     var { ELEMENT_NODE } = require_constants();
     var { CUSTOM_ELEMENTS, END, NEXT } = require_symbols();
@@ -22199,9 +22199,9 @@ var require_document2 = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/svg/document.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/svg/document.js
 var require_document3 = __commonJS({
-  "node_modules/linkedom/cjs/svg/document.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/svg/document.js"(exports2) {
     "use strict";
     var { MIME } = require_symbols();
     var { Document } = require_document();
@@ -22217,9 +22217,9 @@ var require_document3 = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/xml/document.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/xml/document.js
 var require_document4 = __commonJS({
-  "node_modules/linkedom/cjs/xml/document.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/xml/document.js"(exports2) {
     "use strict";
     var { MIME } = require_symbols();
     var { Document } = require_document();
@@ -22235,9 +22235,9 @@ var require_document4 = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/dom/parser.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/dom/parser.js
 var require_parser = __commonJS({
-  "node_modules/linkedom/cjs/dom/parser.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/dom/parser.js"(exports2) {
     "use strict";
     var { DOM_PARSER, GLOBALS } = require_symbols();
     var { parseFromString } = require_parse_from_string();
@@ -22273,9 +22273,9 @@ var require_parser = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/shared/parse-json.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/shared/parse-json.js
 var require_parse_json = __commonJS({
-  "node_modules/linkedom/cjs/shared/parse-json.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/shared/parse-json.js"(exports2) {
     "use strict";
     var {
       NODE_END,
@@ -22387,9 +22387,9 @@ var require_parse_json = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/interface/node-filter.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/interface/node-filter.js
 var require_node_filter = __commonJS({
-  "node_modules/linkedom/cjs/interface/node-filter.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/interface/node-filter.js"(exports2) {
     "use strict";
     var {
       SHOW_ALL,
@@ -22419,9 +22419,9 @@ var require_node_filter = __commonJS({
   }
 });
 
-// node_modules/linkedom/cjs/index.js
+// D:/软件开发/gloss/node_modules/linkedom/cjs/index.js
 var require_cjs2 = __commonJS({
-  "node_modules/linkedom/cjs/index.js"(exports2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/linkedom/cjs/index.js"(exports2) {
     "use strict";
     var { DOMParser } = require_parser();
     var { Document: _Document } = require_document();
@@ -22466,9 +22466,9 @@ var require_cjs2 = __commonJS({
   }
 });
 
-// tools/content/feed.js
+// D:/软件开发/gloss/tools/content/feed.js
 var require_feed = __commonJS({
-  "tools/content/feed.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/tools/content/feed.js"(exports2, module2) {
     "use strict";
     var { DOMParser } = require_cjs2();
     var textOf = (node, ...names) => {
@@ -22504,9 +22504,9 @@ var require_feed = __commonJS({
   }
 });
 
-// node_modules/@mozilla/readability/Readability.js
+// D:/软件开发/gloss/node_modules/@mozilla/readability/Readability.js
 var require_Readability = __commonJS({
-  "node_modules/@mozilla/readability/Readability.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/@mozilla/readability/Readability.js"(exports2, module2) {
     function Readability(doc, options) {
       if (options && options.documentElement) {
         doc = options;
@@ -24490,9 +24490,9 @@ var require_Readability = __commonJS({
   }
 });
 
-// node_modules/@mozilla/readability/Readability-readerable.js
+// D:/软件开发/gloss/node_modules/@mozilla/readability/Readability-readerable.js
 var require_Readability_readerable = __commonJS({
-  "node_modules/@mozilla/readability/Readability-readerable.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/@mozilla/readability/Readability-readerable.js"(exports2, module2) {
     var REGEXPS = {
       // NOTE: These two regular expressions are duplicated in
       // Readability.js. Please keep both copies in sync.
@@ -24551,9 +24551,9 @@ var require_Readability_readerable = __commonJS({
   }
 });
 
-// node_modules/@mozilla/readability/index.js
+// D:/软件开发/gloss/node_modules/@mozilla/readability/index.js
 var require_readability = __commonJS({
-  "node_modules/@mozilla/readability/index.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/node_modules/@mozilla/readability/index.js"(exports2, module2) {
     var Readability = require_Readability();
     var isProbablyReaderable = require_Readability_readerable();
     module2.exports = {
@@ -24563,9 +24563,9 @@ var require_readability = __commonJS({
   }
 });
 
-// src/core/http.js
+// D:/软件开发/gloss/src/core/http.js
 var require_http = __commonJS({
-  "src/core/http.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/src/core/http.js"(exports2, module2) {
     "use strict";
     var impl = (...args) => fetch(...args);
     function setFetch(fn) {
@@ -24591,9 +24591,9 @@ var require_http = __commonJS({
   }
 });
 
-// src/core/text.js
+// D:/软件开发/gloss/src/core/text.js
 var require_text2 = __commonJS({
-  "src/core/text.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/src/core/text.js"(exports2, module2) {
     (function() {
       "use strict";
       const CJK_RE = /[㐀-鿿]/g;
@@ -24733,9 +24733,9 @@ var require_text2 = __commonJS({
   }
 });
 
-// src/core/article.js
+// D:/软件开发/gloss/src/core/article.js
 var require_article = __commonJS({
-  "src/core/article.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/src/core/article.js"(exports2, module2) {
     "use strict";
     var { cleanOcrText } = require_text2();
     var wordCount2 = (text) => (text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
@@ -24773,9 +24773,9 @@ var require_article = __commonJS({
   }
 });
 
-// src/main/article-import.js
+// D:/软件开发/gloss/src/main/article-import.js
 var require_article_import = __commonJS({
-  "src/main/article-import.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/src/main/article-import.js"(exports2, module2) {
     "use strict";
     var { parseHTML } = require_cjs2();
     var { Readability } = require_readability();
@@ -24834,9 +24834,9 @@ var require_article_import = __commonJS({
   }
 });
 
-// tools/content/gutenberg.js
+// D:/软件开发/gloss/tools/content/gutenberg.js
 var require_gutenberg = __commonJS({
-  "tools/content/gutenberg.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/tools/content/gutenberg.js"(exports2, module2) {
     "use strict";
     var { normalizeArticle } = require_article();
     var START = /\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*\*\*\*[^\n]*\n/i;
@@ -24860,9 +24860,9 @@ var require_gutenberg = __commonJS({
   }
 });
 
-// tools/content/clean.js
+// D:/软件开发/gloss/tools/content/clean.js
 var require_clean = __commonJS({
-  "tools/content/clean.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/tools/content/clean.js"(exports2, module2) {
     "use strict";
     var WIRE_RE = /Associated Press|Reuters|Agence France|\bAFP\b|\(AP\)|\b(?:The )?AP (?:reported|contributed|said|photo|video)\b/;
     var isWireCopy = (text) => WIRE_RE.test(text);
@@ -24905,9 +24905,9 @@ var require_clean = __commonJS({
   }
 });
 
-// tools/content/curated.js
+// D:/软件开发/gloss/tools/content/curated.js
 var require_curated = __commonJS({
-  "tools/content/curated.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/tools/content/curated.js"(exports2, module2) {
     "use strict";
     var BOOKS = [
       // ---- 小说 ----
@@ -25040,9 +25040,9 @@ var require_curated = __commonJS({
   }
 });
 
-// tools/content/sources.js
+// D:/软件开发/gloss/tools/content/sources.js
 var require_sources = __commonJS({
-  "tools/content/sources.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/tools/content/sources.js"(exports2, module2) {
     "use strict";
     var { parseFeed } = require_feed();
     var { extractFromHtml, htmlToText } = require_article_import();
@@ -25277,9 +25277,9 @@ var require_sources = __commonJS({
   }
 });
 
-// tools/content/level.js
+// D:/软件开发/gloss/tools/content/level.js
 var require_level = __commonJS({
-  "tools/content/level.js"(exports2, module2) {
+  "D:/\u8F6F\u4EF6\u5F00\u53D1/gloss/tools/content/level.js"(exports2, module2) {
     "use strict";
     var { splitSentences } = require_text2();
     function syllables(word) {
@@ -25303,7 +25303,7 @@ var require_level = __commonJS({
   }
 });
 
-// tools/content/build.js
+// D:/软件开发/gloss/tools/content/build.js
 var fs = require("node:fs");
 var path = require("node:path");
 var net = require_net();

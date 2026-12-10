@@ -17,6 +17,7 @@ const Lookup = (() => {
    * @param {string} [o.articleId]           stored with the saved context so the word links back to its article
    * @param {boolean} [o.allowKnown]         show "I know this word"
    * @param {boolean} [o.closable]           show a close button
+   * @param {boolean} [o.showExamTag]        tag words that are on an exam-preparation word list (the IELTS goal)
    * @param {() => void} [o.onChange]        called after a word is saved / removed / marked known
    * @param {() => void} [o.onClear]
    * @param {(articleId: string) => void} [o.onOpenArticle]  makes "seen before in <article>" a link
@@ -81,9 +82,13 @@ const Lookup = (() => {
       o.panel.hidden = !sel;
       if (!sel) return;
       const s = sel;
+      // IELTS preparation: say when the word is on one of the two exam-preparation lists
+      const listed = o.showExamTag && s.single && typeof GlossWordlists !== 'undefined' ? GlossWordlists.lookup(s.text) : null;
       const head = h('div.p-head',
         h('span.p-word', s.text),
         s.dict && s.dict.phonetic && h('span.p-phon', s.dict.phonetic),
+        listed && h('span.exam-tag', { title: `雅思备考词表 ${listed.list === 'nawl' ? 'NAWL 学术词汇' : 'NGSL 通用高频词'}，原形 ${listed.head}，使用频率第 ${listed.rank} 位` },
+          listed.list === 'nawl' ? '学术词' : '高频词'),
         h('button.icon-btn', { title: '朗读', onclick: () => speak(s.text) }, icon('speaker', 16)),
         o.closable && h('span.spacer'),
         o.closable && h('button.icon-btn', { title: '关闭', onclick: clear }, icon('x', 16)));

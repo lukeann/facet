@@ -133,7 +133,7 @@ const Articles = (() => {
 
   // ---- reader ---------------------------------------------------------------------------------------------
   async function readerView(id, setTeardown) {
-    const [article, vocab, knownKeys] = await Promise.all([gloss.article.get(id), gloss.vocab.list(), gloss.vocab.known()]);
+    const [article, vocab, knownKeys, prefs] = await Promise.all([gloss.article.get(id), gloss.vocab.list(), gloss.vocab.known(), gloss.settings.get()]);
     if (!article) {
       return h('div.view', h('p.muted', '这篇文章不存在或已被删除。'),
         h('button.btn', { style: { marginTop: '12px' }, onclick: () => go('articles') }, '返回文章库'));
@@ -167,10 +167,14 @@ const Articles = (() => {
     const spans = [];
     let p = h('p');
     body.append(p);
+    // IELTS preparation: academic words (the NAWL list) get a dotted underline until the reader has met them
+    const ielts = prefs.goal === 'ielts';
+    const examMarks = ielts && prefs.examMarks !== false;
     for (const t of tokens) {
       if (t.word) {
         const el = h('span.w', { dataset: { s: t.start, e: t.end } }, t.text);
-        spans.push({ el, word: t.text });
+        const entry = examMarks ? GlossWordlists.lookup(t.text) : null;
+        spans.push({ el, word: t.text, academic: entry && entry.list === 'nawl' ? entry.head : null });
         p.append(el);
         continue;
       }
@@ -192,16 +196,21 @@ const Articles = (() => {
     function applyMarks() {
       const seen = { new: new Set(), learning: new Set(), known: new Set() };
       let familiar = 0; // running words the reader knows or is learning
+      const academic = new Set();
       for (const s of spans) {
         const st = statusOf(s.word);
         for (const lv of ['lv1', 'lv2', 'lv3']) s.el.classList.toggle(lv, st === lv);
+        s.el.classList.toggle('ac', !!s.academic && st === 'new');
+        if (s.academic) academic.add(s.academic);
         seen[st.startsWith('lv') ? 'learning' : st].add(s.word.toLowerCase());
         if (st !== 'new') familiar++;
       }
       unmarked = [...seen.new];
       const pct = spans.length ? Math.round((familiar / spans.length) * 100) : 0;
-      stats.title = '熟悉度 = 你认识的词和学习中的词，占全文词数的比例';
-      stats.textContent = `熟悉度 ${pct}% · 学习中 ${seen.learning.size} · 已认识 ${seen.known.size} · 新词 ${seen.new.size}`;
+      stats.title = '熟悉度 = 你认识的词和学习中的词，占全文词数的比例'
+        + (academic.size ? '；虚线下划线 = 雅思备考的学术词汇（NAWL）里你还没接触过的词' : '');
+      stats.textContent = `熟悉度 ${pct}% · 学习中 ${seen.learning.size} · 已认识 ${seen.known.size} · 新词 ${seen.new.size}`
+        + (academic.size ? ` · 学术词 ${academic.size}` : '');
       finish.hidden = unmarked.length === 0;
       finishText.textContent = `读完了？剩下 ${unmarked.length} 个未标记的词，可以一次标为“已认识”。`;
       clearTimeout(armed); armed = null;
@@ -227,7 +236,7 @@ const Articles = (() => {
     // ---- lookup sheet ----
     const panel = h('section.panel.sheet', { hidden: true });
     const lookup = Lookup.create({
-      panel, text: article.text, sentences, articleId: article.id, allowKnown: true, closable: true,
+      panel, text: article.text, sentences, articleId: article.id, allowKnown: true, closable: true, showExamTag: ielts,
       onOpenLibrary: () => go('vocab'),
       onOpenArticle: (articleId) => { if (articleId !== article.id) go('reader', articleId); },
       onChange: refreshMarks,
