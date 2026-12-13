@@ -70,10 +70,30 @@ const Study = (() => {
     return true;
   }
 
+  // The pack kept (gzipped) in the private sync repo: one request, unzipped on the device.
+  async function downloadPack(button) {
+    const label = button && button.textContent;
+    if (button) { button.disabled = true; replace(button, icon('refresh', 14), '下载中…'); }
+    const r = await gloss.study.downloadPack();
+    if (button) { button.disabled = false; replace(button, icon('download', 14), label); }
+    if (!r.ok) { toast(r.error); return false; }
+    adopt(r.data);
+    toast(`已下载：${r.data.meta.words} 个词，${r.data.meta.books.length} 本书`);
+    return true;
+  }
+
+  const syncReady = async () => { try { return !!(await gloss.sync.status()).configured; } catch { return false; } };
+  function downloadButton(ready, after, cls = 'btn sm') {
+    if (!ready) return null;
+    const btn = h('button', { className: cls, onclick: async () => { if (await downloadPack(btn)) after(); } }, icon('download', 14), '从同步仓库下载词库');
+    return btn;
+  }
+
   function importHelp() {
     return h('details.adv', h('summary', '怎么把词库包放进手机？'),
       h('ol.steps',
-        h('li', '在电脑上运行 npm run pack（或 node tools/personal-pack/build.js），会在雅思资料文件夹里生成「词库包」文件夹和 雅思词库.facet-pack.json。'),
+        h('li', '最快：先在 设置 → 同步 里连接你的私有仓库，再点“从同步仓库下载词库”。电脑上运行 npm run pack:publish -- 用户名/仓库名 就会把词库（压缩后不到 1 MB）传到那里。'),
+        h('li', '或者：在电脑上运行 npm run pack，会在雅思资料文件夹里生成「词库包」文件夹和 雅思词库.facet-pack.json。'),
         h('li', '用微信“文件传输助手”、网盘或数据线，把这个文件发到手机，并保存到手机的“文件”里。'),
         h('li', '回到这里点“导入词库包”，选中这个文件。导入一次就够了，之后离线也能用。'),
         h('li', '注意：从浏览器打开和“添加到主屏幕”的图标，是两份互相独立的数据，只在你日常用的那一个里导入。')));
@@ -91,7 +111,7 @@ const Study = (() => {
 
     async function paint() {
       stop();
-      if (!loaded) { replace(root, header('背词'), emptyPack()); return; }
+      if (!loaded) { replace(root, header('背词'), emptyPack(await syncReady())); return; }
       const shown = TABS.filter(([id]) => id !== 'lessons' || loaded.lessons.length);
       if (!shown.some(([id]) => id === tab)) tab = 'learn';
       const tabs = h('div.tabs.study-tabs', shown.map(([id, label]) => h('button', {
@@ -106,12 +126,14 @@ const Study = (() => {
 
     function header(title, sub) { return h('header.page-head', h('div', h('h1', title), sub && h('p.sub', sub))); }
 
-    function emptyPack() {
+    function emptyPack(ready) {
       return h('div.empty',
         h('div.ring', icon('cards', 26)),
         h('h2', '还没有词库'),
         h('p', '把你自己的雅思词汇书生成的词库包导入进来，就能在这里一张张背，并记录每天的学习。词库只保存在这台设备上。'),
-        h('button.btn.primary', { onclick: async () => { if (await importPack()) go('study'); } }, icon('plus', 16), '导入词库包'),
+        ready ? downloadButton(ready, () => go('study'), 'btn primary') : null,
+        h('button', { className: ready ? 'btn sm' : 'btn primary', onclick: async () => { if (await importPack()) go('study'); } }, icon('plus', 16), '导入词库包文件'),
+        ready ? null : h('p.note', '词库放在你的私有仓库里的话：先到 设置 → 同步 连接那个仓库，这里就会出现“下载词库”。'),
         importHelp());
     }
 
@@ -255,6 +277,7 @@ const Study = (() => {
 
   // ---- 词书 -------------------------------------------------------------------------------------------------------------
   async function booksTab({ repaint }) {
+    const ready = await syncReady();
     const settings = await gloss.settings.get();
     const books = loaded.pack.books;
     const current = (books.find((b) => b.id === settings.studyBook) || books[0]).id;
@@ -300,7 +323,8 @@ const Study = (() => {
       h('h2', '词库包'),
       h('div.field', h('div.l', h('b', meta.name), h('span', `${meta.words} 个词 · ${meta.books.length} 本书${meta.builtAt ? ` · 生成于 ${meta.builtAt.slice(0, 10)}` : ''}`)),
         h('div.btns',
-          h('button.btn.sm', { onclick: async () => { if (await importPack()) repaint(); } }, icon('refresh', 14), '更新词库'),
+          downloadButton(ready, repaint),
+          h('button.btn.sm', { onclick: async () => { if (await importPack()) repaint(); } }, icon('refresh', 14), '导入文件'),
           removeButton(() => repaint()))),
       h('p.note', '更新或移除词库不会影响学习记录：记录是按单词保存的，重新导入后进度原样还在。'));
 
@@ -542,12 +566,17 @@ const Study = (() => {
     async settingsGroup() {
       const r = await gloss.study.pack();
       const have = r.ok && r.data ? r.data.meta : null;
+      const ready = await syncReady();
       const group = h('section.group');
       replace(group,
         h('h2', '背词（个人词库）'),
         h('div.field', h('div.l', h('b', have ? have.name : '词库包'), h('span', have ? `${have.words} 个词 · ${have.books.length} 本书` : '还没有导入。导入你自己的词汇书词库后，导航栏会出现“背词”')),
-          h('div.btns', h('button.btn.sm', { onclick: async () => { if (await importPack()) go('study'); } }, icon('plus', 14), have ? '更新词库包' : '导入词库包'))),
-        h('p.note', '词库包是你自己的词汇书做成的文件，只保存在这台设备上，不会上传，也不在这个网站里。'),
+          h('div.btns',
+            downloadButton(ready, () => go('study')),
+            h('button.btn.sm', { onclick: async () => { if (await importPack()) go('study'); } }, icon('plus', 14), have ? '导入新文件' : '导入词库包文件'))),
+        h('p.note', ready
+          ? '词库包是你自己的词汇书做成的文件。“下载”会从你的私有同步仓库取（电脑上 npm run pack:publish 上传，压缩后不到 1 MB）；下载下来的词库只保存在这台设备上，不在这个网站里。'
+          : '词库包是你自己的词汇书做成的文件，只保存在这台设备上，不在这个网站里。把它放进私有同步仓库并在这里连接同步，就能一键下载。'),
         have ? null : importHelp());
       return group;
     },
