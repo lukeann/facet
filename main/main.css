@@ -299,3 +299,79 @@ body { -webkit-tap-highlight-color: transparent; }
   .xtools .search { flex: 1; min-width: 0; }
 }
 .review { min-height: calc(100% - 54px); }
+
+/* ---- 背词 (word-pack study) ---- */
+.study-tabs { display: flex; }
+.study-tabs button { flex: 1; }
+.study .today { padding: 18px 18px 16px; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.today-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.today-top b { font-size: 15px; }
+.streak { padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+.today-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; text-align: center; }
+.today-nums b { display: block; font-size: 28px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.today-nums span { font-size: 12px; color: var(--text-3); }
+.today-sub { margin: 8px 0 14px; font-size: 12px; }
+.btn.big { width: 100%; height: 56px; flex-direction: column; gap: 0; font-size: 17px; line-height: 1.25; }
+.btn.big small { font-size: 12px; font-weight: 400; color: color-mix(in srgb, var(--on-accent) 75%, transparent); }
+.rest { display: grid; justify-items: center; gap: 10px; text-align: center; color: var(--text-2); font-size: 13px; }
+.bookline { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 8px; }
+.study .group .chips { padding: 10px 0 4px; }
+.study .group .xnum { margin-top: 2px; }
+
+.study .search.wide { display: block; margin-bottom: 12px; }
+.study .search.wide input { width: 100%; }
+.study .found { cursor: default; }
+.trans.multi { white-space: pre-line; font-weight: 500; color: var(--text-2); font-size: 14px; }
+.bookrow { display: block; width: 100%; margin: 0 0 8px; padding: 12px 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.bookrow:hover { border-color: var(--accent); }
+.bookrow.on { border-color: var(--accent); background: var(--accent-soft); }
+.bk-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bk-top .grow { flex: 1; }
+.bk-desc { margin: -2px 0 6px; font-size: 12px; }
+.bookrow .xbar { height: 6px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+.stat { padding: 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: center; }
+.stat b { display: block; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11px; color: var(--text-3); }
+.daychart { display: flex; align-items: flex-end; gap: 3px; height: 96px; padding: 8px 0 0; }
+.daycol { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.dayfill { width: 100%; height: 100%; display: flex; flex-direction: column-reverse; border-radius: 3px; background: var(--sunken); overflow: hidden; }
+.dayfill i { display: block; width: 100%; }
+.dayfill .n { background: var(--accent); }
+.dayfill .r { background: color-mix(in srgb, var(--accent) 38%, var(--surface)); }
+.legend { display: flex; align-items: center; gap: 4px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-left: 6px; }
+.dot.n { background: var(--accent); }
+.dot.r { background: color-mix(in srgb, var(--accent) 38%, var(--surface)); }
+.daytable { border-top: 1px solid var(--line); }
+.dayrow { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.3fr; gap: 6px; padding: 9px 2px; border-bottom: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dayrow.head { color: var(--text-3); font-size: 12px; }
+
+/* the cards */
+.sess-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--text-3); font-size: 13px; }
+.sess-count { font-variant-numeric: tabular-nums; min-width: 52px; }
+.studycard { min-height: 260px; cursor: pointer; }
+.sc-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 12px; }
+.sc-word { display: flex; align-items: center; gap: 10px; }
+.sc-word b { font: 700 36px/1.2 var(--serif); letter-spacing: -0.01em; word-break: break-word; }
+.sc-phon { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--text-3); font-size: 14px; }
+.sc-phon i { font-style: normal; color: var(--text-2); }
+.studycard .answer { margin-top: 18px; padding-top: 16px; gap: 10px; cursor: default; }
+.defs.big { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 18px; font-weight: 600; color: var(--accent); user-select: text; }
+.defs.big .pos { display: inline-block; min-width: 38px; margin-right: 6px; font: italic 400 14px var(--serif); color: var(--text-3); }
+.sc-ex { font: 16px/1.65 var(--serif); color: var(--text-2); user-select: text; }
+.sc-note { font-size: 13px; color: var(--text-3); user-select: text; }
+.studycard .btn.ghost { justify-self: start; }
+.sess-actions { position: sticky; bottom: 0; padding: 12px 0 calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 78%, transparent); }
+.sess-actions .btn { min-width: 0; flex: 1; }
+.sess-done { padding-top: 40px; }
+.study.view { padding-bottom: 0; }
+@media (max-width: 760px) {
+  .study.view { padding: 14px 14px 0; }
+  .study .page-head { margin-bottom: 8px; }
+  .stats { gap: 6px; }
+  .sc-word b { font-size: 32px; }
+  .studycard { padding: 20px 18px 18px; }
+  .sess-actions .btn { height: 58px; }
+}

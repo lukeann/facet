@@ -15,6 +15,7 @@ let viewParam = null; // e.g. the article id for the reader
 let settings = null;
 let stats = { total: 0, due: 0, mastered: 0 };
 let teardown = null; // per-view cleanup (keyboard handlers)
+let studyDue = 0;    // words due in the 背词 record
 
 // The same UI runs in the Electron desktop app and as a phone web app (PWA); 'web' has no screen capture,
 // global hotkey or tray, and keeps its data in the browser.
@@ -36,7 +37,9 @@ function setHotkeyHint() {
 const speakOrToast = (text) => speak(text); // speak() reports a missing voice itself
 
 // ---- shell ---------------------------------------------------------------------------------
+let hasPack = false; // the personal word pack is imported (web only): the 背词 tab exists
 const NAV = [
+  { id: 'study', label: '背词', icon: 'flash', when: () => hasPack, badge: () => (studyDue ? { text: studyDue, hot: true } : null) },
   { id: 'articles', label: '文章', icon: 'file' },
   { id: 'discover', label: '发现', icon: 'search' },
   { id: 'vocab', label: '生词本', icon: 'book', badge: () => (stats.total ? { text: stats.total } : null) },
@@ -45,7 +48,7 @@ const NAV = [
 ];
 
 function renderNav() {
-  replace(navEl, ...NAV.map((n) => {
+  replace(navEl, ...NAV.filter((n) => !n.when || n.when()).map((n) => {
     const b = n.badge && n.badge();
     return h('button.nav-item', { className: `nav-item${view === n.id || (n.id === 'articles' && view === 'reader') ? ' active' : ''}`, onclick: () => go(n.id) },
       icon(n.icon, 17), h('span.grow', n.label), b && h('span.badge', { className: `badge${b.hot ? ' hot' : ''}` }, b.text));
@@ -59,6 +62,8 @@ function hotkeyKeys(accel) {
 async function refreshMeta() {
   settings = await gloss.settings.get();
   stats = await gloss.vocab.stats(settings.goal); // the badges count the active goal's words
+  hasPack = !!(gloss.study && await Study.has());
+  studyDue = hasPack ? ((await gloss.study.overview(1)).data || {}).due || 0 : 0;
   setHotkeyHint();
   renderNav();
 }
@@ -92,10 +97,11 @@ async function go(next, param = null) {
     articles: () => Articles.libraryView(),
     discover: () => Discover.view(),
     reader: () => Articles.readerView(viewParam, (fn) => { teardown = fn; }),
+    study: () => Study.view((fn) => { teardown = fn; }),
     vocab: vocabView, review: reviewView, settings: settingsView,
   }[view];
   const page = await render();
-  replace(contentEl, view === 'reader' ? null : goalBar(), page);
+  replace(contentEl, view === 'reader' || view === 'study' ? null : goalBar(), page);
 }
 
 gloss.vocab.onChanged(() => {
@@ -403,7 +409,8 @@ async function settingsView() {
     const parts = [];
     if (m.vocab.added) parts.push(`新增 ${m.vocab.added} 个词`);
     if (m.articles.added) parts.push(`新增 ${m.articles.added} 篇文章`);
-    const upd = m.vocab.updated + m.articles.updated;
+    if (m.study && m.study.added) parts.push(`新增 ${m.study.added} 条背词记录`);
+    const upd = m.vocab.updated + m.articles.updated + (m.study ? m.study.updated : 0);
     if (upd) parts.push(`更新 ${upd} 条`);
     return parts.length ? `已合并：${parts.join('，')}` : '没有新内容，已是最新';
   };
@@ -411,7 +418,7 @@ async function settingsView() {
   // ---- sync through a private GitHub repo: connect once per device, then it runs by itself ----
   const describeSync = (r) => {
     if (!r.ok) return r.error;
-    const pulled = (r.pulled ? r.pulled.vocab + r.pulled.articles : 0);
+    const pulled = (r.pulled ? r.pulled.vocab + r.pulled.articles + (r.pulled.study || 0) : 0);
     const parts = [];
     if (pulled) parts.push(`从云端合并了 ${pulled} 条`);
     if (r.pushed && r.pushed.length) parts.push('已上传本机的改动');
@@ -505,6 +512,7 @@ async function settingsView() {
       field('标出学术词', '学习目标为“雅思”时，在文章里用虚线下划线标出你还没接触过的学术词汇（NAWL）',
         h('label.switch', h('input', { type: 'checkbox', checked: settings.examMarks !== false, onchange: (e) => save({ examMarks: e.target.checked }) }), h('i')))),
     h('section.group', h('h2', '复习'), rhythmNote()),
+    gloss.study ? await Study.settingsGroup() : null,
     IS_WEB ? null : h('section.group', h('h2', '通用'),
       field('开机自动启动', '启动后在托盘中等待，不打开窗口', login)),
     syncBox,
@@ -531,4 +539,5 @@ function toAccelerator(e) {
   return [...mods, key].join('+');
 }
 
-go('articles');
+// with a word pack imported (web), open on 背词: that is what the app is for on the way to work
+(async () => { go(gloss.study && await Study.has() ? 'study' : 'articles'); })();

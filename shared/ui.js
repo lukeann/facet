@@ -19,6 +19,7 @@ const ui = (() => {
     file: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>',
     plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
     back: '<path d="m15 18-6-6 6-6"/>',
+    flash: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
     refresh: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
   };
 
