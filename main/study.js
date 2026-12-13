@@ -8,7 +8,7 @@
 const Study = (() => {
   const { h, replace, icon, highlight, speak, toast, duration } = ui;
 
-  const TABS = [['learn', '学习'], ['books', '词书'], ['record', '记录']];
+  const TABS = [['learn', '学习'], ['lessons', '课文'], ['books', '词书'], ['record', '记录']];
   const NEW_CHOICES = [10, 20, 30, 50, 100];
   const GRADES = [['again', '忘了', '1'], ['hard', '模糊', '2'], ['good', '记得', '3'], ['known', '太简单', '4']];
   const MAX_REPEAT = 3; // a forgotten card comes back at most this many times in one session
@@ -25,9 +25,20 @@ const Study = (() => {
     const keys = data.pack.words.map((x) => x.w.toLowerCase());
     const byKey = new Map();
     keys.forEach((k, i) => { if (!byKey.has(k)) byKey.set(k, i); });
-    loaded = { meta: data.meta, pack: data.pack, keys, byKey };
+    // lessons: the sentence each lesson word was met in (shown on its card as the example)
+    const lessons = data.pack.lessons || [];
+    const sentence = new Map();
+    for (const l of lessons) {
+      for (const i of l.words) {
+        const k = keys[i];
+        if (!sentence.has(k)) sentence.set(k, { lesson: l, text: GlossLesson.sentenceWith(l.text, k) });
+      }
+    }
+    loaded = { meta: data.meta, pack: data.pack, keys, byKey, lessons, sentence };
     return loaded;
   }
+  const lessonKeys = (l) => l.words.map((i) => loaded.keys[i]);
+  let openLessonId = null; // the lesson being read in the 课文 tab
   async function loadPack() {
     const r = await gloss.study.pack();
     return adopt(r.ok ? r.data : null);
@@ -37,6 +48,17 @@ const Study = (() => {
 
   const minutes = (secs) => (secs >= 3600 ? `${Math.floor(secs / 3600)} 小时 ${Math.round((secs % 3600) / 60)} 分` : `${Math.max(secs ? 1 : 0, Math.round(secs / 60))} 分钟`);
   const dayLabel = (key) => { const [, m, d] = key.split('-').map(Number); return `${m}月${d}日`; };
+
+  /** the meaning lines, with the part of speech set apart */
+  function meaningLines(x) {
+    if (!x.m) return h('p.muted', '词库里没有这个词的释义，点下面的“查词典”看看。');
+    return h('ul.defs.big', x.m.split('\n').map((line) => {
+      const m = /^((?:[a-z]{1,6}\.)(?:\/[a-z]{1,6}\.)*)\s*(.*)$/i.exec(line);
+      return h('li', m ? [h('span.pos', m[1]), m[2]] : line);
+    }));
+  }
+  /** how the word is built / where it comes from (written for the lessons), for understanding instead of rote */
+  const rootBlock = (x) => (x.r ? h('div.sc-root', h('b', '词根 · 联想'), h('span', x.r)) : null);
 
   // ---- importing the pack -----------------------------------------------------------------------------------------------
   async function importPack() {
@@ -70,13 +92,15 @@ const Study = (() => {
     async function paint() {
       stop();
       if (!loaded) { replace(root, header('背词'), emptyPack()); return; }
-      const tabs = h('div.tabs.study-tabs', TABS.map(([id, label]) => h('button', {
+      const shown = TABS.filter(([id]) => id !== 'lessons' || loaded.lessons.length);
+      if (!shown.some(([id]) => id === tab)) tab = 'learn';
+      const tabs = h('div.tabs.study-tabs', shown.map(([id, label]) => h('button', {
         className: id === tab ? 'on' : '',
         onclick: () => { tab = id; remember.set('tab', id); paint(); },
       }, label)));
       const body = h('div.study-body');
       replace(root, header('背词'), tabs, body);
-      const page = await ({ learn: learnTab, books: booksTab, record: recordTab }[tab])({ repaint: paint, start, body });
+      const page = await ({ learn: learnTab, lessons: lessonsTab, books: booksTab, record: recordTab }[tab])({ repaint: paint, start, body });
       replace(body, page);
     }
 
@@ -94,7 +118,11 @@ const Study = (() => {
     // -- starting a session replaces the page with the cards; leaving puts the tabs back
     function start(opts) {
       stop();
-      session = runSession(root, opts, () => { session = null; go('study'); });
+      session = runSession(root, opts, (next) => {
+        session = null;
+        if (opts.lesson) { remember.set('tab', 'lessons'); if (next !== undefined) openLessonId = next; }
+        go('study');
+      });
     }
 
     await paint();
@@ -113,6 +141,7 @@ const Study = (() => {
     const plan = planR.data; const over = overR.data; const prog = progR.data[0];
     const save = async (patch) => { await gloss.settings.set(patch); go('study'); };
 
+    const next = loaded.lessons.length ? await nextLesson() : null;
     const todo = plan.due.length + plan.fresh.length;
     const done = over.today.n + over.today.r;
     const startBtn = todo
@@ -132,6 +161,11 @@ const Study = (() => {
         h('div.xbar', { title: `新词 ${plan.newToday} / ${limit}` }, h('i.k', { style: { width: `${quotaPct}%` } })),
         h('p.muted.today-sub', `今日新词 ${plan.newToday} / ${limit}${plan.dueTotal > plan.due.length ? ` · 还有 ${plan.dueTotal - plan.due.length} 个到期词排在后面` : ''}`),
         startBtn),
+      next ? h('section.group',
+        h('h2', '读文章学词'),
+        h('div.bookline', h('div', h('b', next.title), h('span.muted', `  ${next.topic}`)),
+          h('button.btn.sm.primary', { onclick: () => { openLessonId = next.id; remember.set('tab', 'lessons'); go('study'); } }, '去读')),
+        h('p.note', { style: { paddingTop: 0 } }, `把 ${next.words.length} 个词放进一篇短文里，在上下文里理解，再背。`)) : null,
       h('section.group',
         h('h2', '正在学的书'),
         h('div.bookline',
@@ -146,6 +180,77 @@ const Study = (() => {
           h('div.l', h('b', '出现单词时自动朗读'), h('span', '在地铁上不方便出声就关掉')),
           h('label.switch', h('input', { type: 'checkbox', checked: !!settings.studyAutoSpeak, onchange: (e) => gloss.settings.set({ studyAutoSpeak: e.target.checked }) }), h('i')))),
       h('p.note', '复习按遗忘曲线安排：20 分钟 → 8 小时 → 1 天 → 2 天 → 6 天 → 14 天 → 31 天 → 90 天。到期的词不分来自哪本书，都会先出现。'));
+  }
+
+  // ---- 课文: read a passage that uses a few words, then study exactly those words -----------------------------------------
+  /** the first lesson that still has words not started, or null */
+  async function nextLesson() {
+    const prog = (await gloss.study.progress(loaded.lessons.map(lessonKeys))).data;
+    const i = prog.findIndex((p) => p.fresh > 0);
+    return i < 0 ? null : loaded.lessons[i];
+  }
+
+  async function lessonsTab({ start, repaint }) {
+    const ls = loaded.lessons;
+    const open = openLessonId && ls.find((l) => l.id === openLessonId);
+    if (open) return lessonView(open, { start, repaint });
+    const prog = (await gloss.study.progress(ls.map(lessonKeys))).data;
+    const nextIdx = prog.findIndex((p) => p.fresh > 0);
+    return h('div.study-lessons',
+      h('p.note', { style: { paddingTop: 0, marginBottom: '12px' } }, `${ls.length} 篇课文，每篇把 ${ls[0].words.length} 个词放进一段话里：先读文章，在上下文里认识它们，再背这几个词。`),
+      ls.map((l, i) => {
+        const p = prog[i];
+        return h('button.bookrow', { className: `bookrow${i === nextIdx ? ' on' : ''}`, onclick: () => { openLessonId = l.id; repaint(); } },
+          h('div.bk-top', h('b', l.title), i === nextIdx && h('span.goal-tag', '下一篇'), h('span.grow'), h('span.muted', `${p.mastered + p.learning} / ${p.total}`)),
+          h('div.muted.bk-desc', [l.topic, lessonKeys(l).slice(0, 4).join(' · ') + ' …'].filter(Boolean).join('　')),
+          h('div.xbar', h('i.k', { style: { width: `${(p.mastered / p.total) * 100}%` } }), h('i.l', { style: { width: `${(p.learning / p.total) * 100}%` } })));
+      }));
+  }
+
+  async function lessonView(l, { start, repaint }) {
+    const keys = lessonKeys(l);
+    const states = await Promise.all(keys.map((k) => gloss.study.state(k)));
+    const fresh = keys.filter((k, i) => !states[i]);
+    const panel = h('section.group.lw-detail', { hidden: true });
+    let zhOpen = false;
+    const zhBox = h('div.l-zh', { hidden: true }, l.zh.split(/\n\n+/).map((t) => h('p', t)));
+
+    function showWord(key) {
+      const x = entryOf(key);
+      panel.hidden = false;
+      replace(panel,
+        h('div.sc-word', h('b', x.w), h('button.icon-btn', { title: '朗读', onclick: () => speak(x.w) }, icon('speaker', 18))),
+        x.u ? h('div.sc-phon', h('i', `/${x.u}/`)) : null,
+        h('div.answer', meaningLines(x), rootBlock(x)),
+        h('button.icon-btn.lw-x', { title: '关闭', onclick: () => { panel.hidden = true; } }, icon('x', 16)));
+    }
+
+    const text = l.text.split(/\n\n+/).map((para) => h('p', GlossLesson.split(para, keys).map((part) => (part.key
+      ? h('span', { className: 'tw', onclick: () => showWord(part.key) }, part.text) : part.text))));
+    const idx = loaded.lessons.indexOf(l);
+    const state = (i) => (!states[i] ? '' : GlossSrs.isMastered(states[i]) ? '已掌握' : '学习中');
+
+    return h('div.lesson',
+      h('div.l-bar',
+        h('button.btn.sm.ghost', { onclick: () => { openLessonId = null; repaint(); } }, icon('back', 14), '全部课文'),
+        h('span.muted', `${idx + 1} / ${loaded.lessons.length}`)),
+      h('h2.l-title', l.title),
+      l.topic ? h('span.goal-tag', l.topic) : null,
+      h('div.l-text', text),
+      h('button.btn.sm.ghost', { onclick: () => { zhOpen = !zhOpen; zhBox.hidden = !zhOpen; } }, '显示 / 隐藏译文'),
+      zhBox,
+      h('p.note', '点文中带下划线的词，看释义和词根。'),
+      h('div.lw-list', keys.map((k, i) => {
+        const x = entryOf(k);
+        const first = (x.m || '').split('\n')[0];
+        return h('button.lw', { onclick: () => showWord(k) },
+          h('b', x.w), h('span.lw-m', first), state(i) && h('span.xs', state(i)));
+      })),
+      panel,
+      h('div.actions.sess-actions',
+        fresh.length
+          ? h('button.btn.primary', { onclick: () => start({ keys: fresh, lesson: l, label: l.title }) }, `背这 ${fresh.length} 个词`)
+          : h('button.btn', { onclick: () => start({ keys, lesson: l, label: l.title }) }, '再过一遍这几个词')));
   }
 
   // ---- 词书 -------------------------------------------------------------------------------------------------------------
@@ -252,8 +357,8 @@ const Study = (() => {
 
   // ---- a session ----------------------------------------------------------------------------------------------------------
   /** Runs the cards inside `root`. Returns a teardown function. `exit` leaves back to the tabs. */
-  function runSession(root, { book, limit, extra: extra0 }, exit) {
-    let extra = extra0;
+  function runSession(root, { book, limit, extra: extra0, keys: fixedKeys, lesson }, exit) {
+    let extra = extra0 || 0;
     let queue = []; // [{ key, tries }]
     let i = 0;
     let revealed = false;
@@ -270,6 +375,14 @@ const Study = (() => {
 
     async function init() {
       const settings = await gloss.settings.get();
+      if (fixedKeys) { // a lesson: exactly its words, whatever today's quota says
+        const st = await Promise.all(fixedKeys.map((k) => gloss.study.state(k)));
+        queue = fixedKeys.map((key, n) => ({ key, tries: 0, fresh: !st[n] }));
+        total = queue.length;
+        auto = !!settings.studyAutoSpeak;
+        await show();
+        return;
+      }
       const plan = (await gloss.study.plan(bookKeys(book), { newLimit: limit, extra })).data;
       queue = [...plan.due.map((key) => ({ key, tries: 0, fresh: false })), ...plan.fresh.map((key) => ({ key, tries: 0, fresh: true }))];
       total = queue.length;
@@ -289,14 +402,6 @@ const Study = (() => {
       if (auto && i < queue.length) speak(entryOf(queue[i].key).w);
     }
 
-    function meaningLines(x) {
-      if (!x.m) return h('p.muted', '词库里没有这个词的释义，点下面的“查词典”看看。');
-      return h('ul.defs.big', x.m.split('\n').map((line) => {
-        const m = /^((?:[a-z]{1,6}\.)(?:\/[a-z]{1,6}\.)*)\s*(.*)$/i.exec(line);
-        return h('li', m ? [h('span.pos', m[1]), m[2]] : line);
-      }));
-    }
-
     function paint() {
       if (!alive) return;
       if (i >= queue.length) { finished(); return; }
@@ -311,7 +416,8 @@ const Study = (() => {
         !revealed ? h('p.hint', COARSE ? '先想想它的意思，再点一下显示释义' : '先想想它的意思，再按空格显示释义') : null,
         revealed ? h('div.answer',
           meaningLines(x),
-          x.e ? h('div.sc-ex', highlight(x.e, x.w)) : null,
+          rootBlock(x),
+          exampleOf(x, item.key),
           x.n ? h('div.sc-note', x.n) : null,
           h('button.btn.sm.ghost', { onclick: (e) => { e.stopPropagation(); lookup(x.w); } }, icon('search', 14), '查词典 / 保存到生词本')) : null);
 
@@ -330,6 +436,13 @@ const Study = (() => {
     }
 
     function reveal() { if (revealed || busy) return; revealed = true; paint(); }
+
+    /** the sentence the word was met in (its lesson), else the book's own example */
+    function exampleOf(x, key) {
+      const hit = loaded.sentence.get(key);
+      if (hit && hit.text) return h('div.sc-ex', highlight(hit.text, x.w), h('span.sc-src', `《${hit.lesson.title}》`));
+      return x.e ? h('div.sc-ex', highlight(x.e, x.w)) : null;
+    }
 
     function lookup(word) {
       closeSheet();
@@ -374,6 +487,20 @@ const Study = (() => {
 
     async function finished() {
       closeSheet();
+      if (lesson) {
+        const o = (await gloss.study.overview(1)).data;
+        const ls = loaded.lessons;
+        const nextL = ls[ls.indexOf(lesson) + 1];
+        replace(root, h('div.done.sess-done',
+          h('div.ring', icon('check', 26)),
+          h('h2', '这篇学完了'),
+          h('p', `《${lesson.title}》的 ${fixedKeys.length} 个词：新学 ${tally.fresh}，忘了 ${tally.again}，太简单 ${tally.known}`),
+          h('p', `今天一共：新学 ${o.today.n} · 复习 ${o.today.r}${o.streak ? ` · 连续 ${o.streak} 天` : ''}`),
+          nextL ? h('button.btn.primary', { onclick: () => { alive = false; exit(nextL.id); } }, `下一篇：${nextL.title}`) : null,
+          h('button.btn', { style: { marginTop: '8px' }, onclick: () => { alive = false; exit(lesson.id); } }, '回到这篇课文'),
+          h('p.muted', { style: { marginTop: '10px' } }, '学习记录已保存。今天晚些时候和明天，这几个词会按遗忘曲线再出现。')));
+        return;
+      }
       const [over, plan] = await Promise.all([gloss.study.overview(1), gloss.study.plan(bookKeys(book), { newLimit: limit, extra })]);
       const o = over.data; const p = plan.data;
       replace(root, h('div.done.sess-done',
