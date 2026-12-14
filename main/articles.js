@@ -146,12 +146,18 @@ const Articles = (() => {
     // The level comes from the review schedule: the further along the forgetting curve, the lighter the colour.
     let learning = new Map();
     let known = new Set();
+    let phraseRanges = []; // [{start,end}] saved phrases found in this article (dotted underline)
     const setMarks = (vocabList, keys) => {
       learning = new Map(vocabList.filter((w) => w.kind === 'word').map((w) => {
         const lv = GlossSrs.level(w.srs);
         return [w.key, lv >= 4 ? 'known' : `lv${lv}`];
       }));
       known = new Set(keys);
+      phraseRanges = [];
+      for (const w of vocabList.filter((x) => x.kind === 'phrase')) {
+        const pattern = w.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]").replace(/ /g, '\\s+');
+        for (const m of article.text.matchAll(new RegExp(`(?<![A-Za-z])${pattern}(?![A-Za-z])`, 'gi'))) phraseRanges.push({ start: m.index, end: m.index + m[0].length });
+      }
     };
     setMarks(vocab, knownKeys);
     const statusOf = (word) => {
@@ -174,7 +180,7 @@ const Articles = (() => {
       if (t.word) {
         const el = h('span.w', { dataset: { s: t.start, e: t.end } }, t.text);
         const entry = examMarks ? GlossWordlists.lookup(t.text) : null;
-        spans.push({ el, word: t.text, academic: entry && entry.list === 'nawl' ? entry.head : null });
+        spans.push({ el, word: t.text, start: t.start, end: t.end, academic: entry && entry.list === 'nawl' ? entry.head : null });
         p.append(el);
         continue;
       }
@@ -201,6 +207,7 @@ const Articles = (() => {
         const st = statusOf(s.word);
         for (const lv of ['lv1', 'lv2', 'lv3']) s.el.classList.toggle(lv, st === lv);
         s.el.classList.toggle('ac', !!s.academic && st === 'new');
+        s.el.classList.toggle('phrase', phraseRanges.some((r) => s.start >= r.start && s.end <= r.end));
         if (s.academic) academic.add(s.academic);
         seen[st.startsWith('lv') ? 'learning' : st].add(s.word.toLowerCase());
         if (st !== 'new') familiar++;
@@ -233,61 +240,18 @@ const Articles = (() => {
       applyMarks();
     }
 
-    // ---- lookup sheet ----
+    // ---- lookup sheet + picking (tap, drag, press-and-hold: see shared/picker.js) ----
     const panel = h('section.panel.sheet', { hidden: true });
-    const lookup = Lookup.create({
-      panel, text: article.text, sentences, articleId: article.id, allowKnown: true, closable: true, showExamTag: ielts,
-      onOpenLibrary: () => go('vocab'),
-      onOpenArticle: (articleId) => { if (articleId !== article.id) go('reader', articleId); },
-      onChange: refreshMarks,
-      onClear: () => spanEls.forEach((el) => el.classList.remove('sel')),
+    const picker = Picker.attach({
+      body, tokens, spanEls, panel, text: article.text, sentences, scroller: contentEl,
+      lookup: {
+        articleId: article.id, allowKnown: true, closable: true, showExamTag: ielts,
+        onOpenLibrary: () => go('vocab'),
+        onOpenArticle: (articleId) => { if (articleId !== article.id) go('reader', articleId); },
+        onChange: refreshMarks,
+      },
     });
-    function pick(o) {
-      let first = null;
-      for (const el of spanEls) {
-        const inside = Number(el.dataset.s) >= o.start && Number(el.dataset.e) <= o.end;
-        el.classList.toggle('sel', inside);
-        if (inside && !first) first = el;
-      }
-      lookup.choose(o.start, o.end);
-      // keep the chosen word above the sheet
-      const r = first.getBoundingClientRect();
-      if (r.bottom > window.innerHeight * 0.5) contentEl().scrollBy({ top: r.bottom - window.innerHeight * 0.4, behavior: 'smooth' });
-    }
-
-    // A tap or click on a word, or the end of a mouse drag-selection.
-    body.addEventListener('click', (e) => setTimeout(() => {
-      const o = Lookup.offsetsFromEvent(e, spanEls);
-      if (o) pick(o);
-    }, 0));
-
-    // Touch screens have no "mouse released" moment for a drag-selection: long-press a word, drag the handles,
-    // and pick the phrase once the selection has settled.
-    let selTimer = null;
-    const onSelectionChange = () => {
-      clearTimeout(selTimer);
-      selTimer = setTimeout(() => {
-        const sel = window.getSelection();
-        if (!sel || sel.isCollapsed || !sel.anchorNode || !body.contains(sel.anchorNode)) return;
-        const o = Lookup.offsetsFromEvent({ target: body }, spanEls);
-        if (o) pick(o);
-      }, 450);
-    };
-    const touchDevice = window.matchMedia('(pointer: coarse)').matches;
-    if (touchDevice) document.addEventListener('selectionchange', onSelectionChange);
-
-    const onKey = (e) => {
-      if (e.target.closest && e.target.closest('input, textarea')) return;
-      if (e.key === 'Escape') lookup.clear();
-      else if (e.key === 'Enter') lookup.saveCurrent();
-    };
-    window.addEventListener('keydown', onKey);
-    setTeardown(() => {
-      window.removeEventListener('keydown', onKey);
-      document.removeEventListener('selectionchange', onSelectionChange);
-      clearTimeout(selTimer);
-      lookup.destroy();
-    });
+    setTeardown(() => picker.destroy());
 
     const source = article.url
       ? h('a.src', { onclick: () => gloss.app.openExternal(article.url.replace(/#.*$/, '')) }, article.source || article.url)
@@ -321,7 +285,8 @@ const Articles = (() => {
       h('div.reader-bar', h('button.btn.ghost.sm', { onclick: () => go('articles') }, icon('back', 15), '文章库'), h('span.spacer'), stats),
       h('h1.art-h', article.title),
       h('div.art-meta', source, credit),
-      body, nextBar, finish, panel);
+      h('p.pick-tip', '点一下查词 · 拖动选词组 · 按住不放：先选词，再扩到整句、整段'),
+      body, nextBar, finish, h('div.reader-end'), panel);
     applyMarks();
     return root;
   }

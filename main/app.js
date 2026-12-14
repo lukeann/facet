@@ -272,81 +272,20 @@ async function reviewView() {
   const ielts = settings.goal === 'ielts';
   const everything = !ielts || reviewAll.get();
   const queue = await gloss.vocab.due(everything ? 'general' : 'ielts');
-  const root = h('div.review');
+  const prefs = await gloss.settings.get(); // fresh: the card type may have been changed on the 背词 page since the app started
   const scopeBar = ielts ? h('div.scope-bar', h('span.chips-label', '复习范围'),
     [[false, '雅思生词'], [true, '全部生词']].map(([all, label]) => h('button', {
       className: `chipbtn${all === everything ? ' on' : ''}`,
       onclick: () => { reviewAll.set(all); go('review'); },
     }, label))) : null;
-  if (!queue.length) {
-    root.append(scopeBar, h('div.done', h('div.ring', icon('check', 26)),
+  return Review.view({
+    queue, scopeBar, mode: prefs.reviewMode,
+    emptyView: () => h('div.done', h('div.ring', icon('check', 26)),
       h('h2', stats.total ? '现在没有需要复习的词' : '还没有可复习的词'),
       h('p', stats.total ? (nextDueText() || '新保存的词会自动加入复习队列。') : (IS_WEB ? '先去读文章，点词保存下来。' : '先去读文章或截图翻译，把生词保存下来。')),
-      stats.total ? rhythmNote() : null));
-    return root;
-  }
-
-  let i = 0, revealed = false, busy = false;
-  let total = queue.length;
-
-  function paint() {
-    if (i >= total) {
-      const nextEl = h('p');
-      replace(root, scopeBar, h('div.done',
-        h('h2', '本轮完成'), h('p', `复习了 ${new Set(queue.map((q) => q.id)).size} 个词`), nextEl,
-        h('button.btn.primary', { style: { marginTop: '12px' }, onclick: () => go('vocab') }, '返回生词本'),
-        rhythmNote()));
-      refreshMeta().then(() => { nextEl.textContent = nextDueText(); });
-      return;
-    }
-    const w = queue[i];
-    const c = w.contexts[0];
-    const card = h('div.card',
-      h('div.prompt', c ? highlight(c.sentence, w.text) : h('b', w.text)),
-      !revealed && h('p.hint', COARSE ? '回忆这个词的意思，再点下面的按钮显示答案' : '回忆这个词的意思，然后按空格显示答案'));
-    if (revealed) {
-      const defs = (w.meanings || [])[0];
-      card.append(h('div.answer',
-        h('div.w', h('b', w.text), w.phonetic && h('span.muted', w.phonetic),
-          h('button.icon-btn', { title: '朗读', onclick: () => speakOrToast(w.text) }, icon('speaker', 16))),
-        h('div.tr', w.translation || '（没有保存释义）'),
-        defs && h('div.df', `${defs.pos ? defs.pos + '. ' : ''}${defs.definition}`),
-        c && c.translation && h('div.ct', c.translation)));
-    }
-    const grade = (g, label, key) => h('button.btn', { className: `btn${g === 'good' ? ' primary' : ''}`, disabled: busy, onclick: () => answer(g) },
-      h('span', label), h('small', COARSE ? duration(w.preview[g]) : `${key} · ${duration(w.preview[g])}`));
-    replace(root,
-      scopeBar,
-      h('div.progress', h('span', `${Math.min(i + 1, total)} / ${total}`), h('div.bar', h('i', { style: { width: `${(i / total) * 100}%` } }))),
-      card,
-      h('div.actions', revealed
-        ? [grade('again', '忘了', '1'), grade('hard', '模糊', '2'), grade('good', '记得', '3')]
-        : h('button.btn.primary', { onclick: reveal }, '显示答案')));
-  }
-
-  function reveal() { revealed = true; paint(); }
-  async function answer(g) {
-    if (busy) return;
-    busy = true;
-    const r = await gloss.vocab.review(queue[i].id, g);
-    // A forgotten word comes back before the session ends (it is due again in 10 minutes anyway).
-    if (g === 'again' && r.ok && r.data) { queue.push({ ...queue[i], ...r.data }); total = queue.length; }
-    i += 1; revealed = false; busy = false;
-    paint();
-  }
-
-  const onKey = (e) => {
-    if (i >= total) return;
-    if (!revealed && (e.code === 'Space' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
-    else if (revealed) {
-      const g = { 1: 'again', 2: 'hard', 3: 'good' }[e.key];
-      if (g) answer(g);
-    }
-  };
-  window.addEventListener('keydown', onKey);
-  teardown = () => window.removeEventListener('keydown', onKey);
-  paint();
-  return root;
+      stats.total ? rhythmNote() : null),
+    setTeardown: (fn) => { teardown = fn; },
+  });
 }
 
 // ---- settings -----------------------------------------------------------------------------------
@@ -392,6 +331,9 @@ async function settingsView() {
     LANGS.map(([v, l]) => h('option', { value: v, selected: settings.targetLang === v }, l)));
   const provSel = h('select', { onchange: (e) => save({ provider: e.target.value }) },
     [['auto', '自动'], ['mymemory', 'MyMemory'], ['baidu', '百度翻译']].map(([v, l]) => h('option', { value: v, selected: settings.provider === v }, l)));
+  const modeSel = h('select', { onchange: (e) => save({ reviewMode: e.target.value }) },
+    [['mixed', '混合（轮换三种题型）'], ['recognize', '看字识义'], ['dictation', '听音拼写'], ['cloze', '语境拼写']]
+      .map(([v, l]) => h('option', { value: v, selected: (settings.reviewMode || 'mixed') === v }, l)));
   const login = h('label.switch', h('input', { type: 'checkbox', checked: !!settings.launchAtLogin, onchange: (e) => save({ launchAtLogin: e.target.checked }) }), h('i'));
 
   // moving data between devices: merge, never overwrite
@@ -511,7 +453,9 @@ async function settingsView() {
     h('section.group', h('h2', '雅思备考'),
       field('标出学术词', '学习目标为“雅思”时，在文章里用虚线下划线标出你还没接触过的学术词汇（NAWL）',
         h('label.switch', h('input', { type: 'checkbox', checked: settings.examMarks !== false, onchange: (e) => save({ examMarks: e.target.checked }) }), h('i')))),
-    h('section.group', h('h2', '复习'), rhythmNote()),
+    h('section.group', h('h2', '复习'),
+      field('复习题型', '“混合”会按复习次数轮换：看字识义 → 语境拼写 → 听音拼写。没有英文语音时，听音拼写会自动换成别的题型', modeSel),
+      rhythmNote()),
     gloss.study ? await Study.settingsGroup() : null,
     IS_WEB ? null : h('section.group', h('h2', '通用'),
       field('开机自动启动', '启动后在托盘中等待，不打开窗口', login)),

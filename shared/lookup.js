@@ -1,12 +1,18 @@
 'use strict';
-// Word / phrase lookup panel shared by the translation popup and the article reader (and, later, the web app).
+// Word / phrase lookup panel shared by the translation popup, the article reader, the 背词 lessons and the web app.
 // Given a selection (start/end offsets into `text`), it shows the translation, dictionary entry and the
 // sentence the word came from, and lets the user save it (with that sentence as context) or mark it as known.
+// A selection can be a word, a phrase, a sentence or a whole paragraph; long ones are translated and saved as they are.
 // All text goes through text nodes (ui.h), never innerHTML.
 
 const Lookup = (() => {
   const { h, replace, icon, highlight, speak, toast } = ui;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const FETCH_DELAY = 120;
+  const KIND_LABEL = { phrase: '词组', sentence: '句子', paragraph: '段落' };
+  const wordCount = (t) => (t.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+  const clip = (t, n = 70) => { const one = t.replace(/\s+/g, ' ').trim(); return one.length > n ? `${one.slice(0, n)}…` : one; };
+  const plain = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
   /**
    * @param {object} o
@@ -21,6 +27,10 @@ const Lookup = (() => {
    * @param {() => void} [o.onChange]        called after a word is saved / removed / marked known
    * @param {() => void} [o.onClear]
    * @param {(articleId: string) => void} [o.onOpenArticle]  makes "seen before in <article>" a link
+   * @param {(kind: string) => void} [o.adjust]  when given, the panel shows range controls and calls this with
+   *                                         'left+' | 'left-' | 'right-' | 'right+' | 'sentence' | 'paragraph'
+   * @param {number} [o.fetchDelay]          ms to wait before translating a new pick (so hopping between words
+   *                                         does not spend a request per word); default FETCH_DELAY
    */
   function create(o) {
     let sel = null;
@@ -35,32 +45,49 @@ const Lookup = (() => {
 
     const current = () => sel;
     function clear() {
+      if (sel && sel.timer) clearTimeout(sel.timer);
       sel = null;
       render();
       if (o.onClear) o.onClear();
     }
 
     function choose(start, end) {
+      if (sel && sel.timer) clearTimeout(sel.timer);
       const text = o.text.slice(start, end);
-      const sentence = (o.sentences.find((x) => start >= x.start && start < x.end) || { text: o.text }).text;
+      const found = o.sentences.find((x) => start >= x.start && start < x.end);
+      const sentence = (found || { text: o.text }).text;
       const single = !/\s/.test(text);
+      // A pick that runs on past the end of its first sentence has no single "context sentence"; a pick that
+      // is the whole sentence needs none.
+      const crosses = !!found && end > found.end + 1;
+      const same = sentence.trim().toLowerCase() === text.trim().toLowerCase() || (plain(text) !== '' && plain(sentence) === plain(text));
+      const kind = GlossPick.kindOf(text) === 'sentence' && crosses ? 'paragraph' : GlossPick.kindOf(text);
       const mine = {
-        text, start, end, sentence, single,
-        hasContext: sentence.trim().toLowerCase() !== text.trim().toLowerCase(),
-        translation: undefined, dict: single ? undefined : null, ctxTranslation: undefined, saved: null,
+        text, start, end, sentence, single, kind,
+        hasContext: !crosses && !same && kind !== 'paragraph',
+        translation: undefined, dict: single ? undefined : null, ctxTranslation: undefined, saved: null, dom: null,
       };
       sel = mine;
+      let settle;
+      mine.settled = new Promise((r) => { settle = r; }); // resolves once translation, dictionary and context translation have all answered
       render();
-      const refresh = () => { if (alive && sel === mine) render(); };
+      const refresh = () => {
+        if (mine.translation !== undefined && mine.dict !== undefined && mine.ctxTranslation !== undefined) settle();
+        if (alive && sel === mine) render();
+      };
 
-      gloss.translate(text).then((r) => { mine.translation = r.ok ? r.data.text : null; mine.tError = r.ok ? '' : r.error; refresh(); });
-      if (single) mine.dictPromise = gloss.lookup(text).then((r) => { mine.dict = r.ok ? r.data : null; refresh(); });
-      if (mine.hasContext) {
-        const full = sentence.trim() === o.text.trim() && o.fullTranslation;
-        mine.ctxPromise = (full ? o.fullTranslation() : gloss.translate(sentence)).then((r) => {
-          mine.ctxTranslation = r.ok ? r.data.text : null; refresh();
-        });
-      } else mine.ctxTranslation = null;
+      if (!mine.hasContext) mine.ctxTranslation = null;
+      mine.timer = setTimeout(() => { // wait out a quick succession of picks before spending requests
+        if (!alive || sel !== mine) return;
+        gloss.translate(text).then((r) => { mine.translation = r.ok ? r.data.text : null; mine.tError = r.ok ? '' : r.error; refresh(); });
+        if (single) mine.dictPromise = gloss.lookup(text).then((r) => { mine.dict = r.ok ? r.data : null; refresh(); });
+        if (mine.hasContext) {
+          const full = sentence.trim() === o.text.trim() && o.fullTranslation;
+          mine.ctxPromise = (full ? o.fullTranslation() : gloss.translate(sentence)).then((r) => {
+            mine.ctxTranslation = r.ok ? r.data.text : null; refresh();
+          });
+        }
+      }, o.fetchDelay == null ? FETCH_DELAY : o.fetchDelay);
 
       // Have I met this word before? Show the other sentences it was saved from.
       gloss.vocab.find(text).then(async (entry) => {
@@ -73,25 +100,44 @@ const Lookup = (() => {
           mine.exact = entry.key === GlossText.normalizeKey(text);
           mine.alreadyHere = mine.exact && entry.contexts.some((c) => c.sentence === sentence);
         }
-        refresh();
+        if (alive && sel === mine) render();
       }).catch(() => {});
       return mine;
     }
 
     function render() {
       o.panel.hidden = !sel;
-      if (!sel) return;
+      if (!sel) { if (o.panel.firstChild) replace(o.panel); return; }
       const s = sel;
+
+      // The frame (head, body, range chips, footer) is built once per pick and then updated IN PLACE. A button that is
+      // detached from the page between mouse-down and mouse-up never receives its click, even if an identical one is
+      // put back, and answers from the network arrive at any moment, including mid-click.
+      if (!s.dom) {
+        const phon = h('span.p-phon', { hidden: true });
+        const tag = h('span.exam-tag', { hidden: true });
+        const head = h('div.p-head',
+          h('span', { className: `p-word${s.kind === 'word' || s.kind === 'phrase' ? '' : ' long'}`, title: s.kind === 'word' ? '' : s.text }, clip(s.text)),
+          KIND_LABEL[s.kind] && h('span.p-kind', `${KIND_LABEL[s.kind]} · ${wordCount(s.text)} 词`),
+          phon, tag,
+          h('button.icon-btn', { title: '朗读', onclick: () => speak(s.text) }, icon('speaker', 16)),
+          o.closable && h('span.spacer'),
+          o.closable && h('button.icon-btn', { title: '关闭', onclick: clear }, icon('x', 16)));
+        s.dom = { head, phon, tag, main: h('div.p-main'), adjust: o.adjust ? adjustBar(s) : null, foot: h('div.foot'), footKey: null };
+        replace(o.panel, head, s.dom.main, s.dom.adjust, s.dom.foot);
+      }
+      const dom = s.dom;
+      const phonetic = (s.dict && s.dict.phonetic) || '';
+      dom.phon.textContent = phonetic;
+      dom.phon.hidden = !phonetic;
+
       // IELTS preparation: say when the word is on one of the two exam-preparation lists
       const listed = o.showExamTag && s.single && typeof GlossWordlists !== 'undefined' ? GlossWordlists.lookup(s.text) : null;
-      const head = h('div.p-head',
-        h('span.p-word', s.text),
-        s.dict && s.dict.phonetic && h('span.p-phon', s.dict.phonetic),
-        listed && h('span.exam-tag', { title: `雅思备考词表 ${listed.list === 'nawl' ? 'NAWL 学术词汇' : 'NGSL 通用高频词'}，原形 ${listed.head}，使用频率第 ${listed.rank} 位` },
-          listed.list === 'nawl' ? '学术词' : '高频词'),
-        h('button.icon-btn', { title: '朗读', onclick: () => speak(s.text) }, icon('speaker', 16)),
-        o.closable && h('span.spacer'),
-        o.closable && h('button.icon-btn', { title: '关闭', onclick: clear }, icon('x', 16)));
+      dom.tag.hidden = !listed;
+      if (listed) {
+        dom.tag.textContent = listed.list === 'nawl' ? '学术词' : '高频词';
+        dom.tag.title = `雅思备考词表 ${listed.list === 'nawl' ? 'NAWL 学术词汇' : 'NGSL 通用高频词'}，原形 ${listed.head}，使用频率第 ${listed.rank} 位`;
+      }
 
       const trans = s.translation === undefined ? h('div.skeletons', h('i.skeleton'))
         : s.translation === null ? h('div.err', s.tError || '翻译失败')
@@ -122,7 +168,25 @@ const Lookup = (() => {
               ? h('a.src', { onclick: () => o.onOpenArticle(c.articleId) }, `来自《${c.title}》`)
               : h('span.muted', `来自《${c.title}》`)))));
       }
-      replace(o.panel, head, trans, defs, ctx, seen, footer(s));
+      replace(dom.main, trans, defs, ctx, seen);
+
+      // the footer is rebuilt only when what it shows changes, so a click on its button is never lost to a re-render
+      const footKey = `${s.saving ? 1 : 0}${s.known ? 1 : 0}${s.saved ? (s.saved.created ? 2 : 3) : 0}${s.alreadyHere ? 1 : 0}${s.existing ? 1 : 0}${s.exact && s.hasContext ? 1 : 0}`;
+      if (dom.footKey !== footKey) {
+        dom.footKey = footKey;
+        replace(dom.foot, ...Array.from(footer(s).childNodes));
+      }
+    }
+
+    /** Widen / narrow the pick without redoing the gesture. */
+    function adjustBar(s) {
+      const chip = (label, kind, title) => h('button.chip-btn', { title, onclick: () => o.adjust(kind) }, label);
+      return h('div.adjust', { role: 'group', 'aria-label': '调整选中范围' },
+        h('span.adj-label', '范围'),
+        chip('‹ +', 'left+', '向左多选一个词'), chip('‹ −', 'left-', '左边少选一个词'),
+        chip('− ›', 'right-', '右边少选一个词'), chip('+ ›', 'right+', '向右多选一个词'),
+        s.kind !== 'sentence' ? chip('整句', 'sentence', '选中整个句子') : null,
+        s.kind !== 'paragraph' ? chip('整段', 'paragraph', '选中整个段落') : null);
     }
 
     function footer(s) {
@@ -141,8 +205,7 @@ const Lookup = (() => {
       return h('div.foot',
         o.allowKnown && s.single && !s.existing ? h('button.btn.ghost.sm', { title: '不用学，以后不再标记它', onclick: () => markKnown(s) }, '我认识') : null,
         h('span.spacer'),
-        h('button.btn.primary', { disabled: s.translation === undefined, onclick: () => save(s) },
-          s.exact && s.hasContext ? '补充这条语境' : '保存到生词本'));
+        h('button.btn.primary', { onclick: () => save(s) }, s.exact && s.hasContext ? '补充这条语境' : '保存到生词本'));
     }
 
     async function markKnown(s) {
@@ -156,8 +219,9 @@ const Lookup = (() => {
     async function save(s) {
       if (sel !== s || s.saving || s.saved) return;
       s.saving = true; render();
-      // Give the dictionary / context translation a moment to arrive so they are saved too.
-      await Promise.race([Promise.allSettled([s.dictPromise, s.ctxPromise]), sleep(2500)]);
+      // Saving never waits for the network to be fast: give the translation / dictionary / context translation up to
+      // 2.5 s to arrive so they are saved too, then save what there is (a later save of the same word fills the rest in).
+      await Promise.race([s.settled, sleep(2500)]);
       const r = await gloss.vocab.save({
         text: s.text,
         translation: s.translation || '',
@@ -175,8 +239,8 @@ const Lookup = (() => {
     return {
       choose, clear, current,
       /** Enter-key shortcut: save the current selection if it can be saved. */
-      saveCurrent() { if (sel && !sel.saved && !sel.known && sel.translation !== undefined) save(sel); },
-      destroy() { alive = false; },
+      saveCurrent() { if (sel && !sel.saved && !sel.known && !sel.saving && !sel.alreadyHere) save(sel); },
+      destroy() { alive = false; if (sel && sel.timer) clearTimeout(sel.timer); },
     };
   }
 

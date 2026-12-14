@@ -7,6 +7,10 @@
 
 const Study = (() => {
   const { h, replace, icon, highlight, speak, toast, duration } = ui;
+  const Q = GlossQuiz; // spelling drills: core/quiz.js
+  const MODE_LABELS = { mixed: '混合', recognize: '看字识义', dictation: '听音拼写', cloze: '语境拼写' };
+  const SPELL_GRADE_LABELS = { good: '记得', hard: '模糊', again: '忘了' };
+  const NEXT_GUARD_MS = 350; // ignore "next" keypresses this soon after a spelling result appears, so a double Enter cannot skip the feedback
 
   const TABS = [['learn', '学习'], ['lessons', '课文'], ['books', '词书'], ['record', '记录']];
   const NEW_CHOICES = [10, 20, 30, 50, 100];
@@ -120,7 +124,7 @@ const Study = (() => {
       }, label)));
       const body = h('div.study-body');
       replace(root, header('背词'), tabs, body);
-      const page = await ({ learn: learnTab, lessons: lessonsTab, books: booksTab, record: recordTab }[tab])({ repaint: paint, start, body });
+      const page = await ({ learn: learnTab, lessons: lessonsTab, books: booksTab, record: recordTab }[tab])({ repaint: paint, start, body, onLeave: (fn) => { session = fn; } });
       replace(body, page);
     }
 
@@ -212,10 +216,10 @@ const Study = (() => {
     return i < 0 ? null : loaded.lessons[i];
   }
 
-  async function lessonsTab({ start, repaint }) {
+  async function lessonsTab({ start, repaint, onLeave }) {
     const ls = loaded.lessons;
     const open = openLessonId && ls.find((l) => l.id === openLessonId);
-    if (open) return lessonView(open, { start, repaint });
+    if (open) return lessonView(open, { start, repaint, onLeave });
     const prog = (await gloss.study.progress(ls.map(lessonKeys))).data;
     const nextIdx = prog.findIndex((p) => p.fresh > 0);
     return h('div.study-lessons',
@@ -229,26 +233,60 @@ const Study = (() => {
       }));
   }
 
-  async function lessonView(l, { start, repaint }) {
+  async function lessonView(l, { start, repaint, onLeave }) {
     const keys = lessonKeys(l);
     const states = await Promise.all(keys.map((k) => gloss.study.state(k)));
     const fresh = keys.filter((k, i) => !states[i]);
-    const panel = h('section.group.lw-detail', { hidden: true });
+    const detail = h('section.group.lw-detail', { hidden: true });   // the pack's entry for one of the lesson's words
+    const sheet = h('section.panel.sheet.lw-sheet', { hidden: true }); // the lookup sheet for anything else
     let zhOpen = false;
     const zhBox = h('div.l-zh', { hidden: true }, l.zh.split(/\n\n+/).map((t) => h('p', t)));
 
-    function showWord(key) {
+    // Every word of the passage can be tapped. The lesson's own words are underlined and show the pack's meaning and root;
+    // any other word, phrase, sentence or paragraph (tap, drag, or press and hold: shared/picker.js) opens the lookup sheet,
+    // where it can be translated and saved to the word book.
+    const T = GlossText;
+    const tokens = T.tokenize(l.text);
+    const body = h('div.l-text');
+    const spanEls = [], spanKey = [];
+    let p = h('p');
+    body.append(p);
+    for (const t of tokens) {
+      if (t.word) {
+        const key = keys.find((k) => GlossLesson.matches(t.text, k)) || null;
+        const el = h('span', { className: key ? 'w tw' : 'w', dataset: { s: t.start, e: t.end } }, t.text);
+        spanEls.push(el); spanKey.push(key);
+        p.append(el);
+        continue;
+      }
+      t.text.split(/\n{2,}/).forEach((seg, i) => {
+        if (i > 0) { p = h('p'); body.append(p); }
+        if (seg) p.append(seg);
+      });
+    }
+
+    function showWord(key, idx) {
       const x = entryOf(key);
-      panel.hidden = false;
-      replace(panel,
+      detail.hidden = false;
+      replace(detail,
         h('div.sc-word', h('b', x.w), h('button.icon-btn', { title: '朗读', onclick: () => speak(x.w) }, icon('speaker', 18))),
         x.u ? h('div.sc-phon', h('i', `/${x.u}/`)) : null,
         h('div.answer', meaningLines(x), rootBlock(x)),
-        h('button.icon-btn.lw-x', { title: '关闭', onclick: () => { panel.hidden = true; } }, icon('x', 16)));
+        idx === undefined ? null : h('button.btn.sm.ghost', { onclick: () => { detail.hidden = true; picker.lookup.choose(Number(spanEls[idx].dataset.s), Number(spanEls[idx].dataset.e)); } }, '翻译这个词 / 加入生词本'),
+        h('button.icon-btn.lw-x', { title: '关闭', onclick: () => { detail.hidden = true; picker.clear(); } }, icon('x', 16)));
     }
 
-    const text = l.text.split(/\n\n+/).map((para) => h('p', GlossLesson.split(para, keys).map((part) => (part.key
-      ? h('span', { className: 'tw', onclick: () => showWord(part.key) }, part.text) : part.text))));
+    const picker = Picker.attach({
+      body, tokens, spanEls, panel: sheet, text: l.text, sentences: T.splitSentences(l.text),
+      lookup: { allowKnown: true, closable: true, onOpenLibrary: () => go('vocab') },
+      onPick: (r) => {
+        if (r.a === r.b && spanKey[r.a]) { showWord(spanKey[r.a], r.a); return false; } // one of the lesson's words
+        detail.hidden = true;
+        return true;
+      },
+    });
+    onLeave(() => picker.destroy());
+
     const idx = loaded.lessons.indexOf(l);
     const state = (i) => (!states[i] ? '' : GlossSrs.isMastered(states[i]) ? '已掌握' : '学习中');
 
@@ -258,17 +296,17 @@ const Study = (() => {
         h('span.muted', `${idx + 1} / ${loaded.lessons.length}`)),
       h('h2.l-title', l.title),
       l.topic ? h('span.goal-tag', l.topic) : null,
-      h('div.l-text', text),
+      body,
       h('button.btn.sm.ghost', { onclick: () => { zhOpen = !zhOpen; zhBox.hidden = !zhOpen; } }, '显示 / 隐藏译文'),
       zhBox,
-      h('p.note', '点文中带下划线的词，看释义和词根。'),
+      h('p.note', '点任意单词查词；拖动选词组；按住不放，先选词，再扩到整句、整段，可以翻译、加入生词本。带下划线的是这篇要背的词，点它看释义和词根。'),
       h('div.lw-list', keys.map((k, i) => {
         const x = entryOf(k);
         const first = (x.m || '').split('\n')[0];
-        return h('button.lw', { onclick: () => showWord(k) },
+        return h('button.lw', { onclick: () => { picker.clear(); showWord(k); } },
           h('b', x.w), h('span.lw-m', first), state(i) && h('span.xs', state(i)));
       })),
-      panel,
+      detail, sheet,
       h('div.actions.sess-actions',
         fresh.length
           ? h('button.btn.primary', { onclick: () => start({ keys: fresh, lesson: l, label: l.title }) }, `背这 ${fresh.length} 个词`)
@@ -394,11 +432,15 @@ const Study = (() => {
     let sheet = null;
     let alive = true;
     const panel = h('section.panel.sheet', { hidden: true });
+    let c = null;          // the card on screen: { type: 'recognize' | 'dictation' | 'cloze', phase: 'ask' | 'result', ... }
+    let mode = 'mixed';    // the learner's choice of card type (settings.reviewMode)
+    let canSpeak = true;   // turns false when the device has no English voice
 
     const closeSheet = () => { if (sheet) { sheet.destroy(); sheet = null; } panel.hidden = true; };
 
     async function init() {
       const settings = await gloss.settings.get();
+      mode = Q.MODES.includes(settings.reviewMode) ? settings.reviewMode : 'mixed';
       if (fixedKeys) { // a lesson: exactly its words, whatever today's quota says
         const st = await Promise.all(fixedKeys.map((k) => gloss.study.state(k)));
         queue = fixedKeys.map((key, n) => ({ key, tries: 0, fresh: !st[n] }));
@@ -421,16 +463,63 @@ const Study = (() => {
       closeSheet();
       revealed = false;
       shownAt = Date.now();
-      preview = i < queue.length ? await gloss.study.preview(queue[i].key) : null;
+      let st = null;
+      if (i < queue.length) [preview, st] = await Promise.all([gloss.study.preview(queue[i].key), gloss.study.state(queue[i].key)]);
+      else preview = null;
+      open(st);
       paint();
-      if (auto && i < queue.length) speak(entryOf(queue[i].key).w);
+      if (i >= queue.length) return;
+      if (c.type === 'recognize') { if (auto) speak(entryOf(queue[i].key).w); }
+      else { focusInput(); setTimeout(focusInput, 0); if (c.type === 'dictation') { const mine = c; setTimeout(() => autoplay(mine), 150); } }
     }
+
+    // ---- which kind of card -----------------------------------------------------------------------------------------------
+    /** a word of the pack as the quiz module sees it: the sentences it can be blanked out of, and how often it was reviewed */
+    function spellEntry(x, key, st) {
+      const contexts = [];
+      const hit = loaded.sentence.get(key);
+      if (hit && hit.text) contexts.push({ sentence: hit.text });
+      if (x.e) contexts.push({ sentence: x.e });
+      return { text: x.w, kind: /\s/.test(x.w) ? 'phrase' : 'word', srs: { reps: st ? st.reps : 0 }, contexts };
+    }
+    /**
+     * A word met for the first time is always a meaning card (learn what it means before being asked to spell it), and so is a
+     * word that was just forgotten and comes round again. Everything else follows the learner's choice; "mixed" rotates
+     * meaning -> spelling from context -> spelling from sound with every review.
+     */
+    function open(st) {
+      let type = 'recognize', cz = null;
+      if (i < queue.length && st && queue[i].tries === 0) {
+        const x = entryOf(queue[i].key);
+        const entry = spellEntry(x, queue[i].key, st);
+        type = Q.pickMode(entry, mode, { canSpeak });
+        if (type === 'cloze') { cz = Q.cloze(entry); if (!cz) type = Q.pickMode(entry, 'dictation', { canSpeak }); }
+      }
+      c = { type, cz, phase: 'ask', wrong: 0, hints: 0, typed: '', note: '', spoken: false, grade: null, correct: false, resultAt: 0, shake: false };
+    }
+    function setMode(m) {
+      if (m === mode) return;
+      mode = m;
+      gloss.settings.set({ reviewMode: m });
+      if (c && c.phase === 'ask' && c.wrong === 0 && c.hints === 0 && !revealed && i < queue.length) {
+        gloss.study.state(queue[i].key).then((st) => {
+          open(st); paint();
+          if (c.type !== 'recognize') focusInput();
+          if (c.type === 'dictation') { const mine = c; setTimeout(() => autoplay(mine), 150); } // a listening card plays its word as it appears
+        });
+      } else paint();
+    }
+    const modeTabs = () => h('div.sess-modes', h('div.tabs.mode-tabs', { role: 'tablist' }, Q.MODES.map((m) => h('button', {
+      className: m === mode ? 'on' : '', role: 'tab', 'aria-selected': m === mode ? 'true' : 'false', title: m === 'mixed' ? '复习时按次数轮换：看字识义 → 语境拼写 → 听音拼写。新词总是先看字识义' : '',
+      onclick: () => setMode(m),
+    }, MODE_LABELS[m]))));
 
     function paint() {
       if (!alive) return;
       if (i >= queue.length) { finished(); return; }
       const item = queue[i];
       const x = entryOf(item.key);
+      if (c && c.type !== 'recognize') { paintSpell(item, x); return; }
       const phon = x.u && x.a ? [h('span', '英 ', h('i', `/${x.u}/`)), h('span', '美 ', h('i', `/${x.a}/`))] : (x.u ? [h('i', `/${x.u}/`)] : []);
       const card = h('div.card.studycard', { onclick: () => { if (!revealed) reveal(); } },
         h('div.sc-tags', h('span.goal-tag', item.tries ? '再看一遍' : item.fresh ? '新词' : '复习'),
@@ -454,6 +543,7 @@ const Study = (() => {
           h('span.sess-count', `${Math.min(i + 1, total)} / ${total}`),
           h('div.bar', h('i', { style: { width: `${(i / Math.max(1, total)) * 100}%` } })),
           h('button.icon-btn', { title: '撤销上一张', disabled: !history.length || busy, onclick: undo }, icon('refresh', 16))),
+        modeTabs(),
         card,
         h('div.actions.sess-actions', revealed ? GRADES.map(grade) : h('button.btn.primary', { onclick: reveal }, '显示释义')),
         panel);
@@ -476,14 +566,13 @@ const Study = (() => {
       panel.scrollIntoView({ block: 'nearest' });
     }
 
-    async function answer(g) {
-      if (busy || i >= queue.length) return;
-      busy = true;
+    /** write the answer into the record (and the session's tally / history); false when it could not be saved */
+    async function record(g) {
       const item = queue[i];
       const wasNew = item.fresh && item.tries === 0;
       const secs = (Date.now() - shownAt) / 1000;
       const r = await gloss.study.review(item.key, g, secs);
-      if (!r.ok) { toast(r.error); busy = false; return; }
+      if (!r.ok) { toast(r.error); return false; }
       tally.cards++;
       if (wasNew) tally.fresh++;
       if (g === 'again') tally.again++;
@@ -491,9 +580,148 @@ const Study = (() => {
       let requeued = false;
       if (g === 'again' && item.tries < MAX_REPEAT) { queue.push({ key: item.key, tries: item.tries + 1, fresh: false }); total = queue.length; requeued = true; }
       history.push({ token: r.data.undo, requeued, g, wasNew });
+      return true;
+    }
+
+    async function answer(g) {
+      if (busy || i >= queue.length) return;
+      busy = true;
+      if (!(await record(g))) { busy = false; return; }
       i += 1;
       busy = false;
       await show();
+    }
+
+    // ---- spelling cards (see core/quiz.js) -------------------------------------------------------------------------------
+    const answerOf = (x) => (c.type === 'cloze' ? c.cz.surface : x.w);
+    const firstMeaning = (x) => (x.m || '').split('\n').filter(Boolean).slice(0, 2).join('　');
+
+    function focusInput() {
+      const el = root.querySelector('input.spell, input.blank');
+      if (!el || !el.isConnected) return;
+      el.focus({ preventScroll: true });
+      el.setSelectionRange(el.value.length, el.value.length);
+      if (c && c.shake) { el.classList.add('shake'); c.shake = false; el.select(); }
+    }
+    function makeInput(cls, placeholder) {
+      const el = h('input', { className: cls, type: 'text', value: c.typed, placeholder, spellcheck: false, autocomplete: 'off', autocapitalize: 'off', 'aria-label': '拼写答案' });
+      el.setAttribute('autocorrect', 'off');
+      el.addEventListener('input', () => { c.typed = el.value; if (c.note) { c.note = ''; const n = root.querySelector('.note-line'); if (n) n.textContent = ''; } });
+      return el;
+    }
+
+    function paintSpell(item, x) {
+      const ans = answerOf(x);
+      const asking = c.phase === 'ask';
+      let prompt;
+      if (c.type === 'dictation') {
+        const n = x.w.split(/\s+/).length;
+        prompt = h('div.listen',
+          h('button.big-speaker', { title: '重听', 'aria-label': '重听发音', onclick: () => speak(x.w) }, icon('speaker', 28)),
+          h('p.listen-tip', n > 1 ? `听发音，拼写这个词组（${n} 个词）` : '听发音，拼写你听到的单词'));
+      } else {
+        const input = asking ? makeInput('blank') : null;
+        if (input) input.style.width = `${Math.max(5, ans.length + 2)}ch`;
+        prompt = h('div.prompt.cloze', c.cz.before, asking ? input : h('mark', { className: c.correct ? 'right' : 'wrong' }, ans), c.cz.after);
+      }
+      const card = h('div.card.spell',
+        h('div.sc-tags', h('span.goal-tag', c.type === 'dictation' ? '听音拼写' : '语境拼写'), h('span.muted', `${ans.replace(/[^A-Za-z0-9]/g, '').length} 个字母`)),
+        prompt);
+      if (c.type === 'cloze' && firstMeaning(x)) card.append(h('div.cloze-t', firstMeaning(x)));
+      if (asking) {
+        if (c.type === 'dictation') card.append(makeInput('spell', '输入拼写…'));
+        if (c.hints > 0) card.append(h('div.hintline', Q.mask(ans, c.hints)), c.type === 'dictation' && firstMeaning(x) ? h('div.meaning', `释义：${firstMeaning(x)}`) : null);
+        card.append(h('div.note-line', { 'aria-live': 'polite' }, c.note));
+      } else card.append(spellResult(item, x, ans));
+
+      const letters = ans.replace(/[^A-Za-z0-9]/g, '').length;
+      const actions = asking
+        ? h('div.actions.sess-actions',
+          h('button.btn.ghost', { onclick: giveUp }, '不会'),
+          h('button.btn', { onclick: hint, disabled: c.hints >= letters - 1 }, '提示'),
+          c.type === 'dictation' ? h('button.btn.inline', { onclick: () => speak(x.w) }, icon('speaker', 15), '重听') : null,
+          h('button.btn.primary', { onclick: submit }, '提交'))
+        : h('div.actions.sess-actions', h('button.btn.primary', { onclick: nextSpell }, h('span', '下一个'), h('small', COARSE ? '' : 'Enter')));
+
+      replace(root,
+        h('div.sess-bar',
+          h('button.icon-btn', { title: '结束本轮', onclick: () => { alive = false; exit(); } }, icon('back', 18)),
+          h('span.sess-count', `${Math.min(i + 1, total)} / ${total}`),
+          h('div.bar', h('i', { style: { width: `${(i / Math.max(1, total)) * 100}%` } })),
+          h('button.icon-btn', { title: '撤销上一张', disabled: !history.length || busy, onclick: undo }, icon('refresh', 16))),
+        modeTabs(), card, actions);
+      if (asking) focusInput();
+    }
+
+    function spellResult(item, x, ans) {
+      const wrap = h('div.answer.result');
+      const speakBtn = h('button.icon-btn', { title: '朗读', onclick: () => speak(x.w) }, icon('speaker', 16));
+      if (c.correct) {
+        wrap.append(h('div.banner.ok', icon('check', 18), c.wrong || c.hints ? '拼对了（用了提示或重试）' : '拼对了'),
+          h('div.spelled', h('b', x.w), x.u ? h('span.muted', `/${x.u}/`) : null, speakBtn));
+      } else {
+        const d = Q.diff(c.typed, ans);
+        const cells = (list) => h('span.letters', list.map((k) => h('span', { className: k.ok ? '' : 'bad' }, k.ch)));
+        wrap.append(h('div.banner.bad', '正确拼写是'),
+          h('div.spelled', h('b', ans), x.u ? h('span.muted', `/${x.u}/`) : null, speakBtn));
+        if (c.typed.trim()) wrap.append(h('div.diffrow', h('span.muted', '你写的 '), cells(d.typed), h('span.muted', '  →  '), cells(d.answer)));
+      }
+      wrap.append(meaningLines(x), rootBlock(x), exampleOf(x, item.key));
+      if (preview && c.grade) wrap.append(h('div.gradeline', `已记为「${SPELL_GRADE_LABELS[c.grade]}」· 下次复习 ${duration(preview[c.grade])}后`));
+      return wrap;
+    }
+
+    function submit() {
+      if (!c || c.type === 'recognize' || c.phase !== 'ask' || busy) return;
+      const x = entryOf(queue[i].key);
+      const r = Q.check(c.typed, [answerOf(x)]);
+      if (r.status === 'empty') { c.note = '先输入你的拼写'; c.shake = true; paint(); return; }
+      if (r.status === 'correct') { finishSpell(true); return; }
+      c.wrong++;
+      if (c.wrong >= Q.MAX_WRONG) { finishSpell(false); return; }
+      const lemma = c.type === 'cloze' && Q.normalize(c.typed) === Q.normalize(x.w);
+      c.note = lemma ? '句子里要用变化后的形式，再想想' : r.status === 'close' ? '差一点点——检查一下字母，再试一次' : '不对，再试一次';
+      c.shake = true;
+      paint();
+    }
+    function hint() {
+      if (!c || c.phase !== 'ask') return;
+      const letters = answerOf(entryOf(queue[i].key)).replace(/[^A-Za-z0-9]/g, '').length;
+      if (c.hints < letters - 1) c.hints++;
+      c.note = '';
+      paint();
+    }
+    function giveUp() { if (c && c.phase === 'ask' && !busy) finishSpell(false, true); }
+
+    async function finishSpell(correct, gaveUp = false) {
+      if (busy) return;
+      busy = true;
+      const grade = Q.grade({ correct, wrong: c.wrong, hints: c.hints, gaveUp });
+      const ok = await record(grade);
+      busy = false;
+      if (!ok) return;
+      c.phase = 'result'; c.correct = correct; c.grade = grade; c.resultAt = performance.now();
+      paint();
+    }
+    async function nextSpell() {
+      if (busy || !c || c.phase !== 'result') return;
+      i += 1;
+      await show();
+    }
+
+    async function autoplay(card) {
+      const ok = await speak(entryOf(queue[i] ? queue[i].key : '').w);
+      if (ok || c !== card || card.phase !== 'ask' || card.type !== 'dictation') return;
+      canSpeak = false; // no English voice: this card (and the rest of the session) switches to a kind that works silently
+      const x = entryOf(queue[i].key);
+      const entry = spellEntry(x, queue[i].key, { reps: 1 });
+      let type = Q.pickMode(entry, mode === 'dictation' ? 'cloze' : mode, { canSpeak });
+      let cz = type === 'cloze' ? Q.cloze(entry) : null;
+      if (type === 'cloze' && !cz) type = 'recognize';
+      if (type === 'dictation') type = 'recognize';
+      card.type = type; card.cz = cz;
+      card.note = '没有可用的英文语音，这张卡改为不需要发音的题型';
+      paint();
     }
 
     async function undo() {
@@ -502,7 +730,7 @@ const Study = (() => {
       busy = true;
       await gloss.study.undo(last.token);
       if (last.requeued) { queue.pop(); total = queue.length; }
-      i -= 1;
+      if (!(c && c.type !== 'recognize' && c.phase === 'result')) i -= 1; // a spelling result on screen: the same card is asked again
       tally.cards--; if (last.wasNew) tally.fresh--; if (last.g === 'again') tally.again--; if (last.g === 'known') tally.known--;
       busy = false;
       await show();
@@ -549,8 +777,16 @@ const Study = (() => {
     }
 
     const onKey = (e) => {
-      if (!alive || (sheet && document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) return;
-      if (i >= queue.length) return;
+      if (!alive || i >= queue.length || e.isComposing || e.keyCode === 229) return; // 229 / isComposing: an IME is still choosing characters
+      if (c && c.type !== 'recognize') { // a spelling card: Enter checks, then Enter / Space moves on
+        const inButton = e.target.closest && e.target.closest('button');
+        const typing = e.target.closest && e.target.closest('input, textarea');
+        if (c.phase === 'ask') { if (e.key === 'Enter' && !e.repeat && !inButton) { e.preventDefault(); submit(); } }
+        else if ((e.key === 'Enter' || e.code === 'Space') && !e.repeat && !inButton && performance.now() - c.resultAt > NEXT_GUARD_MS) { e.preventDefault(); nextSpell(); }
+        else if (!typing && (e.key === 'z' || e.key === 'Z')) undo();
+        return;
+      }
+      if (sheet && document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
       if (!revealed && (e.code === 'Space' || e.key === 'Enter')) { e.preventDefault(); reveal(); return; }
       if (revealed) { const g = { 1: 'again', 2: 'hard', 3: 'good', 4: 'known' }[e.key]; if (g) answer(g); }
       if (e.key === 'z' || e.key === 'Z') undo();
