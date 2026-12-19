@@ -811,7 +811,7 @@ const Study = (() => {
       } else if (c.phase === 'judge') {
         actions = h('div.actions.sess-actions',
           h('button.btn', { onclick: () => judge(false) }, '确实没写对'),
-          h('button.btn.primary', { onclick: () => judge(true) }, '我写对了（意思相近）'));
+          h('button.btn.primary', { onclick: () => judge(true) }, h('span', '我写对了'), h('small', '意思相近')));
       } else {
         actions = h('div.actions.sess-actions', h('button.btn.primary', { onclick: nextSpell }, h('span', '下一个'), h('small', COARSE ? '' : 'Enter')));
       }
