@@ -464,3 +464,17 @@ input.blank { padding: 0 4px; border: 0; border-bottom: 2px solid var(--accent);
   .sess-modes .tabs { display: flex; width: 100%; }
   .sess-modes .tabs button { flex: 1; padding: 0 4px; font-size: 13px; }
 }
+
+/* 背词: etymology, mix-ups, clickable lesson title, extra card kinds */
+.sc-etym { display: grid; gap: 6px; }
+.hintbox { display: grid; gap: 6px; margin-top: 12px; }
+.sc-confuse { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(217, 119, 6, 0.12); font-size: 14px; line-height: 1.7; color: var(--text); user-select: text; }
+.sc-confuse b { font-size: 12px; color: #b45309; }
+.l-title .tt { cursor: pointer; border-radius: 3px; transition: background 0.1s; }
+.l-title .tt:hover, .l-title .tt:focus-visible { background: var(--accent-soft); outline: none; }
+.zh-prompt { text-align: left; }
+.drill-tag { margin: 0 0 12px; font-size: 13px; color: var(--accent); font-weight: 600; text-align: center; }
+.sess-modes .tabs { flex-wrap: wrap; }
+.conf-pair { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line, rgba(128, 128, 128, 0.2)); font-size: 14px; }
+.conf-n { font-size: 12px; color: var(--text-3); }
+@media (max-width: 640px) { .conf-pair { grid-template-columns: 1fr auto; } .conf-pair > div:nth-child(2) { grid-column: 1; } }

@@ -107,10 +107,31 @@ const ui = (() => {
     return true;
   }
 
-  /** Read English aloud: the main process's system voice first, the page's own voices second. */
+  // Natural recorded voices (free Youdao dictionary audio, US accent) sound far more human than the system's robot voice.
+  // Short text only; offline or blocked, we silently fall back to the system voices below.
+  let remote = null;
+  function speakRemote(text) {
+    let system = false;
+    try { system = localStorage.getItem('facet.voice') === 'system'; } catch { /* ignore */ }
+    if (system || typeof Audio === 'undefined' || text.length > 120) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      if (remote) { try { remote.pause(); } catch { /* ignore */ } }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      const a = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=2`);
+      remote = a;
+      let done = false;
+      const end = (v) => { if (!done) { done = true; clearTimeout(timer); resolve(v); } };
+      const timer = setTimeout(() => { try { a.pause(); } catch { /* ignore */ } end(false); }, 5000);
+      a.addEventListener('playing', () => end(true));
+      a.addEventListener('error', () => end(false));
+      a.play().catch(() => end(false));
+    });
+  }
+
+  /** Read English aloud: a recorded human voice first, then the system voice, then the page's own voices. */
   async function speak(text) {
-    let ok = false;
-    try { ok = (await window.gloss.speak(text)).ok; } catch { /* fall through */ }
+    let ok = await speakRemote(String(text));
+    if (!ok) { try { ok = (await window.gloss.speak(text)).ok; } catch { /* fall through */ } }
     if (!ok) ok = speakInPage(text);
     if (!ok) toast('没有可用的英文语音（可在 Windows 设置 → 时间和语言 → 语音 中添加）');
     return ok;
