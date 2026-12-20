@@ -462,7 +462,7 @@ input.blank { padding: 0 4px; border: 0; border-bottom: 2px solid var(--accent);
 .studycard.spell, .card.spell { cursor: default; min-height: 0; }
 @media (max-width: 760px) {
   .sess-modes .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; width: 100%; }
-  .sess-modes .tabs button { min-height: 32px; padding: 4px; font-size: 13px; }
+  .sess-modes .tabs button { min-height: 32px; padding: 4px; font-size: 13px; white-space: normal; }
 }
 
 /* 背词: etymology, mix-ups, clickable lesson title, extra card kinds */

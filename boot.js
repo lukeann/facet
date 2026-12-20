@@ -18,7 +18,7 @@
 
   if ('serviceWorker' in navigator) {
     const hadController = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
     // A new version took over: reload once so the page and its scripts match.
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) location.reload(); });
   }
